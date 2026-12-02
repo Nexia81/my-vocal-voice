@@ -1,0 +1,25 @@
+# Local outputs, private signing material and machine configuration
+**/local-build/
+**/__pycache__/
+*.py[cod]
+*.apk
+*.aab
+*.p12
+*.jks
+*.keystore
+*.key
+*.pem
+.env
+.env.*
+local.properties
+*.log
+# Personal media and diagnostics do not belong in this source-only repository
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.mp3
+*diagnosi*.txt
+Screenshot_*

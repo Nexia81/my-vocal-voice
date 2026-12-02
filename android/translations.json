@@ -1,0 +1,806 @@
+{
+  "Prima della prima chiamata": {
+    "it": "Prima della prima chiamata",
+    "en": "Before your first call",
+    "fr": "Avant le premier appel",
+    "es": "Antes de la primera llamada"
+  },
+  "Apri Accessibilità": {
+    "it": "Apri Accessibilità",
+    "en": "Open Accessibility",
+    "fr": "Ouvrir Accessibilité",
+    "es": "Abrir Accesibilidad"
+  },
+  "Ho capito": {
+    "it": "Ho capito",
+    "en": "I understand",
+    "fr": "J’ai compris",
+    "es": "Entendido"
+  },
+  "Termina": {
+    "it": "Termina",
+    "en": "End call",
+    "fr": "Terminer",
+    "es": "Finalizar"
+  },
+  "■  Termina": {
+    "it": "■  Termina",
+    "en": "■  End call",
+    "fr": "■  Terminer",
+    "es": "■  Finalizar"
+  },
+  "Inizia a parlare": {
+    "it": "Inizia a parlare",
+    "en": "Start talking",
+    "fr": "Commencer à parler",
+    "es": "Empezar a hablar"
+  },
+  "Avvia, poi apri una conversazione": {
+    "it": "Avvia, poi apri una conversazione",
+    "en": "Start, then open a conversation",
+    "fr": "Démarrez, puis ouvrez une conversation",
+    "es": "Inicia y abre una conversación"
+  },
+  "in ChatGPT con il campo vuoto": {
+    "it": "in ChatGPT con il campo vuoto",
+    "en": "in ChatGPT with an empty message box",
+    "fr": "dans ChatGPT avec le champ vide",
+    "es": "en ChatGPT con el campo vacío"
+  },
+  "Accessibilità da attivare": {
+    "it": "Accessibilità da attivare",
+    "en": "Accessibility needs enabling",
+    "fr": "Accessibilité à activer",
+    "es": "Activa Accesibilidad"
+  },
+  "Microfono da autorizzare": {
+    "it": "Microfono da autorizzare",
+    "en": "Microphone permission needed",
+    "fr": "Autorisation du microphone requise",
+    "es": "Se necesita permiso del micrófono"
+  },
+  "Accessibilità attiva · microfono autorizzato": {
+    "it": "Accessibilità attiva · microfono autorizzato",
+    "en": "Accessibility enabled · microphone allowed",
+    "fr": "Accessibilité activée · microphone autorisé",
+    "es": "Accesibilidad activa · micrófono autorizado"
+  },
+  "Salva diagnosi in Download": {
+    "it": "Salva diagnosi in Download",
+    "en": "Save diagnostics to Downloads",
+    "fr": "Enregistrer le diagnostic dans Téléchargements",
+    "es": "Guardar diagnóstico en Descargas"
+  },
+  "Aspetto e foto": {
+    "it": "Aspetto e foto",
+    "en": "Appearance and photo",
+    "fr": "Apparence et photo",
+    "es": "Aspecto y foto"
+  },
+  "Impostazioni e collegamento": {
+    "it": "Impostazioni e collegamento",
+    "en": "Settings and shortcut",
+    "fr": "Réglages et raccourci",
+    "es": "Ajustes y acceso directo"
+  },
+  "Termina la chiamata prima di cambiare aspetto.": {
+    "it": "Termina la chiamata prima di cambiare aspetto.",
+    "en": "End the call before changing appearance.",
+    "fr": "Terminez l’appel avant de modifier l’apparence.",
+    "es": "Finaliza la llamada antes de cambiar el aspecto."
+  },
+  "Aspetto di My vocal voice": {
+    "it": "Aspetto di My vocal voice",
+    "en": "My vocal voice appearance",
+    "fr": "Apparence de My vocal voice",
+    "es": "Aspecto de My vocal voice"
+  },
+  "Fatto": {
+    "it": "Fatto",
+    "en": "Done",
+    "fr": "Terminé",
+    "es": "Listo"
+  },
+  "Anteprima animazioni": {
+    "it": "Anteprima animazioni",
+    "en": "Animation preview",
+    "fr": "Aperçu des animations",
+    "es": "Vista previa de animaciones"
+  },
+  "Grafite e argento": {
+    "it": "Grafite e argento",
+    "en": "Graphite and silver",
+    "fr": "Graphite et argent",
+    "es": "Grafito y plata"
+  },
+  "Nero e viola": {
+    "it": "Nero e viola",
+    "en": "Black and violet",
+    "fr": "Noir et violet",
+    "es": "Negro y violeta"
+  },
+  "Nero e rosa": {
+    "it": "Nero e rosa",
+    "en": "Black and pink",
+    "fr": "Noir et rose",
+    "es": "Negro y rosa"
+  },
+  "Blu notte e acquamarina": {
+    "it": "Blu notte e acquamarina",
+    "en": "Midnight blue and aqua",
+    "fr": "Bleu nuit et aigue-marine",
+    "es": "Azul noche y aguamarina"
+  },
+  "Scegli una foto": {
+    "it": "Scegli una foto",
+    "en": "Choose a photo",
+    "fr": "Choisir une photo",
+    "es": "Elegir una foto"
+  },
+  "Usa la sfera": {
+    "it": "Usa la sfera",
+    "en": "Use the orb",
+    "fr": "Utiliser la sphère",
+    "es": "Usar la esfera"
+  },
+  "Sfondo": {
+    "it": "Sfondo",
+    "en": "Background",
+    "fr": "Arrière-plan",
+    "es": "Fondo"
+  },
+  "Pulsanti e accenti": {
+    "it": "Pulsanti e accenti",
+    "en": "Buttons and accents",
+    "fr": "Boutons et accents",
+    "es": "Botones y detalles"
+  },
+  "Sfera e anello animato": {
+    "it": "Sfera e anello animato",
+    "en": "Orb and animated ring",
+    "fr": "Sphère et anneau animé",
+    "es": "Esfera y anillo animado"
+  },
+  "Colore dello sfondo": {
+    "it": "Colore dello sfondo",
+    "en": "Background colour",
+    "fr": "Couleur de l’arrière-plan",
+    "es": "Color del fondo"
+  },
+  "Colore dei pulsanti": {
+    "it": "Colore dei pulsanti",
+    "en": "Button colour",
+    "fr": "Couleur des boutons",
+    "es": "Color de los botones"
+  },
+  "Colore della sfera": {
+    "it": "Colore della sfera",
+    "en": "Orb colour",
+    "fr": "Couleur de la sphère",
+    "es": "Color de la esfera"
+  },
+  "Applica i miei colori": {
+    "it": "Applica i miei colori",
+    "en": "Apply my colours",
+    "fr": "Appliquer mes couleurs",
+    "es": "Aplicar mis colores"
+  },
+  "Inserisci colori nel formato #RRGGBB.": {
+    "it": "Inserisci colori nel formato #RRGGBB.",
+    "en": "Enter colours as #RRGGBB.",
+    "fr": "Saisissez les couleurs au format #RRGGBB.",
+    "es": "Introduce los colores en formato #RRGGBB."
+  },
+  "Sto parlando": {
+    "it": "Sto parlando",
+    "en": "Speaking",
+    "fr": "Je parle",
+    "es": "Hablando"
+  },
+  "Ti ascolto": {
+    "it": "Ti ascolto",
+    "en": "Listening",
+    "fr": "Je vous écoute",
+    "es": "Te escucho"
+  },
+  "Sto pensando": {
+    "it": "Sto pensando",
+    "en": "Thinking",
+    "fr": "Je réfléchis",
+    "es": "Pensando"
+  },
+  "Anteprima visiva · nessuna registrazione": {
+    "it": "Anteprima visiva · nessuna registrazione",
+    "en": "Visual preview · no recording",
+    "fr": "Aperçu visuel · aucun enregistrement",
+    "es": "Vista previa visual · sin grabación"
+  },
+  "Mostra ascolto": {
+    "it": "Mostra ascolto",
+    "en": "Preview listening",
+    "fr": "Aperçu de l’écoute",
+    "es": "Mostrar escucha"
+  },
+  "Mostra riproduzione": {
+    "it": "Mostra riproduzione",
+    "en": "Preview playback",
+    "fr": "Aperçu de la lecture",
+    "es": "Mostrar reproducción"
+  },
+  "Ti ascolto (demo)": {
+    "it": "Ti ascolto (demo)",
+    "en": "Listening (demo)",
+    "fr": "Je vous écoute (démo)",
+    "es": "Te escucho (demo)"
+  },
+  "Sto parlando (demo)": {
+    "it": "Sto parlando (demo)",
+    "en": "Speaking (demo)",
+    "fr": "Je parle (démo)",
+    "es": "Hablando (demo)"
+  },
+  "My vocal voice · anteprima": {
+    "it": "My vocal voice · anteprima",
+    "en": "My vocal voice · preview",
+    "fr": "My vocal voice · aperçu",
+    "es": "My vocal voice · vista previa"
+  },
+  "Chiudi": {
+    "it": "Chiudi",
+    "en": "Close",
+    "fr": "Fermer",
+    "es": "Cerrar"
+  },
+  "Impossibile aprire questa immagine.": {
+    "it": "Impossibile aprire questa immagine.",
+    "en": "Unable to open this image.",
+    "fr": "Impossible d’ouvrir cette image.",
+    "es": "No se puede abrir esta imagen."
+  },
+  "Riduci": {
+    "it": "Riduci",
+    "en": "Minimise",
+    "fr": "Réduire",
+    "es": "Reducir"
+  },
+  "Espandi": {
+    "it": "Espandi",
+    "en": "Expand",
+    "fr": "Agrandir",
+    "es": "Ampliar"
+  },
+  "Apri una chat con il campo messaggio vuoto": {
+    "it": "Apri una chat con il campo messaggio vuoto",
+    "en": "Open a chat with an empty message box",
+    "fr": "Ouvrez une conversation avec le champ vide",
+    "es": "Abre un chat con el campo de mensaje vacío"
+  },
+  "Microfono aperto · parla con me": {
+    "it": "Microfono aperto · parla con me",
+    "en": "Microphone on · speak to me",
+    "fr": "Microphone actif · parlez-moi",
+    "es": "Micrófono activo · háblame"
+  },
+  "Lettura ad alta voce · microfono spento": {
+    "it": "Lettura ad alta voce · microfono spento",
+    "en": "Reading aloud · microphone off",
+    "fr": "Lecture à voix haute · microphone coupé",
+    "es": "Lectura en voz alta · micrófono apagado"
+  },
+  "Attendi la risposta · microfono spento": {
+    "it": "Attendi la risposta · microfono spento",
+    "en": "Waiting for reply · microphone off",
+    "fr": "En attente de réponse · microphone coupé",
+    "es": "Esperando respuesta · micrófono apagado"
+  },
+  "Lingua dell’app": {
+    "it": "Lingua dell’app",
+    "en": "App language",
+    "fr": "Langue de l’application",
+    "es": "Idioma de la aplicación"
+  },
+  "Lingua della dettatura": {
+    "it": "Lingua della dettatura",
+    "en": "Dictation language",
+    "fr": "Langue de dictée",
+    "es": "Idioma del dictado"
+  },
+  "Lingue": {
+    "it": "Lingue",
+    "en": "Languages",
+    "fr": "Langues",
+    "es": "Idiomas"
+  },
+  "Segui il telefono": {
+    "it": "Segui il telefono",
+    "en": "Follow phone language",
+    "fr": "Suivre la langue du téléphone",
+    "es": "Usar el idioma del teléfono"
+  },
+  "Termina la chiamata prima di cambiare lingua.": {
+    "it": "Termina la chiamata prima di cambiare lingua.",
+    "en": "End the call before changing language.",
+    "fr": "Terminez l’appel avant de changer de langue.",
+    "es": "Finaliza la llamada antes de cambiar el idioma."
+  },
+  "Le etichette di ChatGPT sono riconosciute automaticamente in italiano, inglese, francese e spagnolo.": {
+    "it": "Le etichette di ChatGPT sono riconosciute automaticamente in italiano, inglese, francese e spagnolo.",
+    "en": "ChatGPT controls are recognised automatically in Italian, English, French and Spanish.",
+    "fr": "Les commandes de ChatGPT sont reconnues automatiquement en italien, anglais, français et espagnol.",
+    "es": "Los controles de ChatGPT se reconocen automáticamente en italiano, inglés, francés y español."
+  },
+  "La lingua della dettatura è indipendente dai menu. Richiede il supporto del servizio vocale del telefono.": {
+    "it": "La lingua della dettatura è indipendente dai menu. Richiede il supporto del servizio vocale del telefono.",
+    "en": "Dictation language is independent of menus. Your phone’s speech service must support it.",
+    "fr": "La langue de dictée est indépendante des menus. Le service vocal du téléphone doit la prendre en charge.",
+    "es": "El idioma del dictado es independiente de los menús. El servicio de voz del teléfono debe admitirlo."
+  },
+  "My vocal voice · chiamata": {
+    "it": "My vocal voice · chiamata",
+    "en": "My vocal voice · call",
+    "fr": "My vocal voice · appel",
+    "es": "My vocal voice · llamada"
+  },
+  "Tocca per terminare": {
+    "it": "Tocca per terminare",
+    "en": "Tap to end",
+    "fr": "Toucher pour terminer",
+    "es": "Toca para finalizar"
+  },
+  "Chat non riconosciuta. Apri una conversazione con il campo vuoto. Se persiste, prova la lingua inglese di ChatGPT e salva la diagnosi.": {
+    "it": "Chat non riconosciuta. Apri una conversazione con il campo vuoto. Se persiste, prova la lingua inglese di ChatGPT e salva la diagnosi.",
+    "en": "Chat not recognised. Open a conversation with an empty message box. If needed, try ChatGPT in English and save diagnostics.",
+    "fr": "Conversation non reconnue. Ouvrez une conversation avec le champ vide. Si nécessaire, essayez ChatGPT en anglais et enregistrez le diagnostic.",
+    "es": "Chat no reconocido. Abre una conversación con el campo vacío. Si es necesario, prueba ChatGPT en inglés y guarda el diagnóstico."
+  },
+  "Send after this much quiet": {
+    "it": "Invia dopo questa pausa",
+    "en": "Send after this much quiet",
+    "fr": "Envoyer après ce silence",
+    "es": "Enviar tras esta pausa"
+  },
+  "Access and call settings": {
+    "it": "Accessibilità e chiamate",
+    "en": "Access and call settings",
+    "fr": "Accessibilité et appels",
+    "es": "Accesibilidad y llamadas"
+  },
+  "done": {
+    "it": "Fatto",
+    "en": "done",
+    "fr": "Terminé",
+    "es": "Listo"
+  },
+  "open Accessibility settings": {
+    "it": "Apri Accessibilità",
+    "en": "open Accessibility settings",
+    "fr": "Ouvrir Accessibilité",
+    "es": "Abrir Accesibilidad"
+  },
+  "Go to Android Settings, then Accessibility.": {
+    "it": "Apri Impostazioni Android, poi Accessibilità.",
+    "en": "Go to Android Settings, then Accessibility.",
+    "fr": "Ouvrez les paramètres Android, puis Accessibilité.",
+    "es": "Abre los ajustes de Android y luego Accesibilidad."
+  },
+  "Allow microphone access to start a call.": {
+    "it": "Autorizza il microfono per avviare una chiamata.",
+    "en": "Allow microphone access to start a call.",
+    "fr": "Autorisez le microphone pour démarrer un appel.",
+    "es": "Permite el micrófono para iniciar una llamada."
+  },
+  "Turn on My vocal voice": {
+    "it": "Attiva My vocal voice",
+    "en": "Turn on My vocal voice",
+    "fr": "Activer My vocal voice",
+    "es": "Activar My vocal voice"
+  },
+  "Go to Settings → Accessibility → Installed apps → My vocal voice. Turn it on, then come back and tap start.": {
+    "it": "Apri Impostazioni → Accessibilità → Applicazioni installate → My vocal voice. Attivalo, poi torna e avvia.",
+    "en": "Go to Settings → Accessibility → Installed apps → My vocal voice. Turn it on, then come back and tap start.",
+    "fr": "Ouvrez Paramètres → Accessibilité → Applications installées → My vocal voice. Activez le service, puis revenez et démarrez.",
+    "es": "Abre Ajustes → Accesibilidad → Aplicaciones instaladas → My vocal voice. Actívalo, vuelve e inicia."
+  },
+  "The official ChatGPT app is unavailable.": {
+    "it": "La app ufficiale ChatGPT non è disponibile.",
+    "en": "The official ChatGPT app is unavailable.",
+    "fr": "L’application officielle ChatGPT n’est pas disponible.",
+    "es": "La aplicación oficial ChatGPT no está disponible."
+  },
+  "Could not save the text file. You can try again.": {
+    "it": "Impossibile salvare il file. Puoi riprovare.",
+    "en": "Could not save the text file. You can try again.",
+    "fr": "Impossible d’enregistrer le fichier. Réessayez.",
+    "es": "No se pudo guardar el archivo. Puedes intentarlo de nuevo."
+  },
+  "Saved in Downloads as ": {
+    "it": "Salvato in Download come ",
+    "en": "Saved in Downloads as ",
+    "fr": "Enregistré dans Téléchargements sous ",
+    "es": "Guardado en Descargas como "
+  },
+  "Scroll if needed. Tap Read aloud.": {
+    "it": "Scorri se serve. Tocca Leggi ad alta voce.",
+    "en": "Scroll if needed. Tap Read aloud.",
+    "fr": "Faites défiler si nécessaire. Touchez Lire à voix haute.",
+    "es": "Desplázate si es necesario. Toca Leer en voz alta."
+  },
+  "Waiting for the audio player": {
+    "it": "Attendo il lettore audio",
+    "en": "Waiting for the audio player",
+    "fr": "En attente du lecteur audio",
+    "es": "Esperando el reproductor de audio"
+  },
+  "One reply went unread. Listening again when the box is ready.": {
+    "it": "Una risposta non è stata letta. Riprendo l’ascolto quando il campo è pronto.",
+    "en": "One reply went unread. Listening again when the box is ready.",
+    "fr": "Une réponse n’a pas été lue. Reprise de l’écoute lorsque le champ est prêt.",
+    "es": "Una respuesta no se ha leído. La escucha se reanuda cuando el campo está listo."
+  },
+  "Finish or close the player to keep talking.": {
+    "it": "Termina o chiudi il lettore per continuare.",
+    "en": "Finish or close the player to keep talking.",
+    "fr": "Terminez ou fermez le lecteur pour continuer.",
+    "es": "Termina o cierra el reproductor para continuar."
+  },
+  "Check your draft and leave the message box empty to keep talking.": {
+    "it": "Controlla la bozza e lascia il campo vuoto per continuare.",
+    "en": "Check your draft and leave the message box empty to keep talking.",
+    "fr": "Vérifiez le brouillon et videz le champ pour continuer.",
+    "es": "Revisa el borrador y deja el campo vacío para continuar."
+  },
+  "You pressed End call.": {
+    "it": "Hai premuto Termina.",
+    "en": "You pressed End call.",
+    "fr": "Vous avez terminé l’appel.",
+    "es": "Has pulsado Finalizar."
+  },
+  "You tapped the call notification.": {
+    "it": "Hai toccato la notifica della chiamata.",
+    "en": "You tapped the call notification.",
+    "fr": "Vous avez touché la notification de l’appel.",
+    "es": "Has tocado la notificación de la llamada."
+  },
+  "You touched the call shield.": {
+    "it": "Hai toccato lo sfondo della chiamata.",
+    "en": "You touched the call shield.",
+    "fr": "Vous avez touché l’arrière-plan de l’appel.",
+    "es": "Has tocado el fondo de la llamada."
+  },
+  "You touched the screen.": {
+    "it": "Hai toccato lo schermo.",
+    "en": "You touched the screen.",
+    "fr": "Vous avez touché l’écran.",
+    "es": "Has tocado la pantalla."
+  },
+  "I could not find an empty, editable message box.": {
+    "it": "Non trovo un campo messaggio vuoto e modificabile.",
+    "en": "I could not find an empty, editable message box.",
+    "fr": "Aucun champ de message vide et modifiable trouvé.",
+    "es": "No se encuentra un campo de mensaje vacío y editable."
+  },
+  "I could not press Send on your dictated message.": {
+    "it": "Non riesco a inviare il messaggio dettato.",
+    "en": "I could not press Send on your dictated message.",
+    "fr": "Impossible d’envoyer le message dicté.",
+    "es": "No se puede enviar el mensaje dictado."
+  },
+  "No new reply with Read aloud showed up.": {
+    "it": "Nessuna nuova risposta con Leggi ad alta voce.",
+    "en": "No new reply with Read aloud showed up.",
+    "fr": "Aucune nouvelle réponse avec Lire à voix haute.",
+    "es": "No hay una nueva respuesta con Leer en voz alta."
+  },
+  "The voice never finished or I could not close its player.": {
+    "it": "La lettura non è terminata o il lettore non si chiude.",
+    "en": "The voice never finished or I could not close its player.",
+    "fr": "La lecture ne s’est pas terminée ou le lecteur ne se ferme pas.",
+    "es": "La lectura no terminó o el reproductor no se cierra."
+  },
+  "ChatGPT left the foreground or the phone locked.": {
+    "it": "ChatGPT non è più in primo piano o il telefono è bloccato.",
+    "en": "ChatGPT left the foreground or the phone locked.",
+    "fr": "ChatGPT n’est plus au premier plan ou le téléphone est verrouillé.",
+    "es": "ChatGPT ya no está en primer plano o el teléfono está bloqueado."
+  },
+  "Tap Read aloud on the reply you want.": {
+    "it": "Tocca Leggi ad alta voce sulla risposta desiderata.",
+    "en": "Tap Read aloud on the reply you want.",
+    "fr": "Touchez Lire à voix haute sur la réponse souhaitée.",
+    "es": "Toca Leer en voz alta en la respuesta que quieras."
+  },
+  "Three replies went unread in a row. The call ended.": {
+    "it": "Tre risposte consecutive non lette. Chiamata terminata.",
+    "en": "Three replies went unread in a row. The call ended.",
+    "fr": "Trois réponses consécutives non lues. Appel terminé.",
+    "es": "Tres respuestas seguidas sin leer. Llamada finalizada."
+  },
+  "Time ran out waiting for your chat.": {
+    "it": "Tempo scaduto in attesa della chat.",
+    "en": "Time ran out waiting for your chat.",
+    "fr": "Délai d’attente de la conversation dépassé.",
+    "es": "Se agotó el tiempo de espera del chat."
+  },
+  "No empty message box found.": {
+    "it": "Non trovo un campo messaggio vuoto.",
+    "en": "No empty message box found.",
+    "fr": "Aucun champ de message vide trouvé.",
+    "es": "No se encuentra un campo de mensaje vacío."
+  },
+  "Could not send your words.": {
+    "it": "Impossibile inviare la dettatura.",
+    "en": "Could not send your words.",
+    "fr": "Impossible d’envoyer la dictée.",
+    "es": "No se pudo enviar el dictado."
+  },
+  "No new Read aloud button.": {
+    "it": "Nessun nuovo pulsante Leggi ad alta voce.",
+    "en": "No new Read aloud button.",
+    "fr": "Aucun nouveau bouton Lire à voix haute.",
+    "es": "No hay un nuevo botón Leer en voz alta."
+  },
+  "The audio player did not finish.": {
+    "it": "Il lettore audio non ha terminato.",
+    "en": "The audio player did not finish.",
+    "fr": "Le lecteur audio n’a pas terminé.",
+    "es": "El reproductor de audio no terminó."
+  },
+  "ChatGPT left or the phone locked.": {
+    "it": "ChatGPT chiuso o telefono bloccato.",
+    "en": "ChatGPT left or the phone locked.",
+    "fr": "ChatGPT fermé ou téléphone verrouillé.",
+    "es": "ChatGPT cerrado o teléfono bloqueado."
+  },
+  "Touch stopped call. Draft unsent.": {
+    "it": "Tocco sullo schermo: chiamata terminata, bozza non inviata.",
+    "en": "Touch stopped call. Draft unsent.",
+    "fr": "Appel arrêté par un toucher. Brouillon non envoyé.",
+    "es": "Un toque detuvo la llamada. Borrador sin enviar."
+  },
+  "Call ended. Your draft is unsent.": {
+    "it": "Chiamata terminata. Bozza non inviata.",
+    "en": "Call ended. Your draft is unsent.",
+    "fr": "Appel terminé. Brouillon non envoyé.",
+    "es": "Llamada finalizada. Borrador sin enviar."
+  },
+  "Open My vocal voice for the stop note.": {
+    "it": "Apri My vocal voice per la diagnosi.",
+    "en": "Open My vocal voice for the stop note.",
+    "fr": "Ouvrez My vocal voice pour le diagnostic.",
+    "es": "Abre My vocal voice para ver el diagnóstico."
+  },
+  "Open My vocal voice and read the first-call note.": {
+    "it": "Apri My vocal voice e leggi la nota iniziale.",
+    "en": "Open My vocal voice and read the first-call note.",
+    "fr": "Ouvrez My vocal voice et lisez la note initiale.",
+    "es": "Abre My vocal voice y lee la nota inicial."
+  },
+  "Open Reader to check microphone access and official ChatGPT.": {
+    "it": "Apri My vocal voice per verificare microfono e app ufficiale ChatGPT.",
+    "en": "Open Reader to check microphone access and official ChatGPT.",
+    "fr": "Ouvrez My vocal voice pour vérifier le microphone et l’application officielle ChatGPT.",
+    "es": "Abre My vocal voice para comprobar el micrófono y la app oficial ChatGPT."
+  },
+  "Android interrupted the Reader accessibility service.": {
+    "it": "Android ha interrotto il servizio Accessibilità.",
+    "en": "Android interrupted the Reader accessibility service.",
+    "fr": "Android a interrompu le service d’accessibilité.",
+    "es": "Android interrumpió el servicio de accesibilidad."
+  },
+  "Derivata da Black Bubble · Sin & Sarah · licenza MIT": {
+    "it": "Derivata da Black Bubble · Sin & Sarah · licenza MIT",
+    "en": "Based on Black Bubble · Sin & Sarah · MIT licence",
+    "fr": "Basé sur Black Bubble · Sin & Sarah · licence MIT",
+    "es": "Basada en Black Bubble · Sin & Sarah · licencia MIT"
+  },
+  "Riposiziona la foto": {
+    "it": "Riposiziona la foto",
+    "en": "Reframe photo",
+    "fr": "Recadrer la photo",
+    "es": "Reencuadrar la foto"
+  },
+  "Inquadratura della foto": {
+    "it": "Inquadratura della foto",
+    "en": "Photo framing",
+    "fr": "Cadrage de la photo",
+    "es": "Encuadre de la foto"
+  },
+  "Trascina la foto e regola lo zoom. Il cerchio mostra il risultato.": {
+    "it": "Trascina la foto e regola lo zoom. Il cerchio mostra il risultato.",
+    "en": "Drag the photo and adjust zoom. The circle shows the result.",
+    "fr": "Déplacez la photo et réglez le zoom. Le cercle montre le résultat.",
+    "es": "Arrastra la foto y ajusta el zoom. El círculo muestra el resultado."
+  },
+  "Zoom": {
+    "it": "Zoom",
+    "en": "Zoom",
+    "fr": "Zoom",
+    "es": "Zoom"
+  },
+  "Zoom della foto": {
+    "it": "Zoom della foto",
+    "en": "Photo zoom",
+    "fr": "Zoom de la photo",
+    "es": "Zoom de la foto"
+  },
+  "Centra": {
+    "it": "Centra",
+    "en": "Centre",
+    "fr": "Centrer",
+    "es": "Centrar"
+  },
+  "Adatta": {
+    "it": "Adatta",
+    "en": "Fit",
+    "fr": "Ajuster",
+    "es": "Ajustar"
+  },
+  "Inquadra la foto": {
+    "it": "Inquadra la foto",
+    "en": "Frame your photo",
+    "fr": "Cadrez votre photo",
+    "es": "Encuadra tu foto"
+  },
+  "Salva inquadratura": {
+    "it": "Salva inquadratura",
+    "en": "Save framing",
+    "fr": "Enregistrer le cadrage",
+    "es": "Guardar encuadre"
+  },
+  "Annulla": {
+    "it": "Annulla",
+    "en": "Cancel",
+    "fr": "Annuler",
+    "es": "Cancelar"
+  },
+  "Impossibile salvare la foto. Riprova.": {
+    "it": "Impossibile salvare la foto. Riprova.",
+    "en": "Unable to save the photo. Try again.",
+    "fr": "Impossible d’enregistrer la photo. Réessayez.",
+    "es": "No se puede guardar la foto. Inténtalo de nuevo."
+  },
+  "Impostazioni": {
+    "it": "Impostazioni",
+    "en": "Settings",
+    "fr": "Paramètres",
+    "es": "Ajustes"
+  },
+  "Avvia": {
+    "it": "Avvia",
+    "en": "Start",
+    "fr": "Démarrer",
+    "es": "Iniciar"
+  },
+  "Chiamata in corso": {
+    "it": "Chiamata in corso",
+    "en": "Call in progress",
+    "fr": "Appel en cours",
+    "es": "Llamada en curso"
+  },
+  "Pronta per parlare": {
+    "it": "Pronta per parlare",
+    "en": "Ready to talk",
+    "fr": "Prête à parler",
+    "es": "Lista para hablar"
+  },
+  "Usa la foto": {
+    "it": "Usa la foto",
+    "en": "Use photo",
+    "fr": "Utiliser la photo",
+    "es": "Usar la foto"
+  },
+  "Ambra e oro": {
+    "it": "Ambra e oro",
+    "en": "Amber and gold",
+    "fr": "Ambre et or",
+    "es": "Ámbar y oro"
+  },
+  "Impostazioni complete · termina la chiamata": {
+    "it": "Impostazioni complete · termina la chiamata",
+    "en": "Full settings · end the call",
+    "fr": "Tous les paramètres · terminer l’appel",
+    "es": "Todos los ajustes · finalizar llamada"
+  },
+  "Lettura non confermata. Premi Avvia per riprendere l’ascolto.": {
+    "it": "Lettura non confermata. Premi Avvia per riprendere l’ascolto.",
+    "en": "Playback unconfirmed. Tap Start to resume listening.",
+    "fr": "Lecture non confirmée. Appuyez sur Démarrer pour reprendre l’écoute.",
+    "es": "Lectura sin confirmar. Pulsa Iniciar para volver a escuchar."
+  },
+  "Apri ChatGPT con il campo vuoto, poi tocca il collegamento Accessibilità di My vocal voice. Per terminare usa la cornetta rossa.": {
+    "it": "Apri ChatGPT con il campo vuoto, poi tocca il collegamento Accessibilità di My vocal voice. Per terminare usa la cornetta rossa.",
+    "en": "Open ChatGPT with an empty message box, then tap the My vocal voice Accessibility shortcut. Use the red handset to end.",
+    "fr": "Ouvrez ChatGPT avec le champ vide, puis touchez le raccourci Accessibilité de My vocal voice. Terminez avec le combiné rouge.",
+    "es": "Abre ChatGPT con el campo vacío y toca el acceso de Accesibilidad de My vocal voice. Finaliza con el teléfono rojo."
+  },
+  "Ti ascolto: microfono aperto. Sto parlando: lettura in corso e microfono spento. Se la lettura non viene confermata, usa Avvia per riprendere.": {
+    "it": "Ti ascolto: microfono aperto. Sto parlando: lettura in corso e microfono spento. Se la lettura non viene confermata, usa Avvia per riprendere.",
+    "en": "Listening: microphone on. Speaking: playback in progress, microphone off. If playback is unconfirmed, tap Start to resume.",
+    "fr": "À l’écoute : microphone actif. En lecture : microphone coupé. Si la lecture n’est pas confirmée, touchez Démarrer pour reprendre.",
+    "es": "Escuchando: micrófono activo. Hablando: lectura en curso y micrófono apagado. Si la lectura no se confirma, pulsa Iniciar para continuar."
+  },
+  "Ripristina ascolto": {
+    "it": "Ripristina ascolto",
+    "en": "Restore listening",
+    "fr": "Reprendre l’écoute",
+    "es": "Restablecer escucha"
+  },
+  "Naviga in ChatGPT": {
+    "it": "Naviga in ChatGPT",
+    "en": "Browse ChatGPT",
+    "fr": "Naviguer dans ChatGPT",
+    "es": "Navegar por ChatGPT"
+  },
+  "Trascina finestra": {
+    "it": "Trascina finestra",
+    "en": "Drag window",
+    "fr": "Déplacer la fenêtre",
+    "es": "Arrastrar ventana"
+  },
+  "Scegli un progetto o una chat. Poi premi il microfono.": {
+    "it": "Scegli un progetto o una chat. Poi premi il microfono.",
+    "en": "Choose a project or chat. Then tap the microphone.",
+    "fr": "Choisissez un projet ou une conversation, puis touchez le microphone.",
+    "es": "Elige un proyecto o chat. Después pulsa el micrófono."
+  },
+  "Recupera testo come bozza": {
+    "it": "Recupera testo come bozza",
+    "en": "Recover text as a draft",
+    "fr": "Récupérer le texte en brouillon",
+    "es": "Recuperar texto como borrador"
+  },
+  "Copia testo recuperato": {
+    "it": "Copia testo recuperato",
+    "en": "Copy recovered text",
+    "fr": "Copier le texte récupéré",
+    "es": "Copiar texto recuperado"
+  },
+  "Bozza recuperata. Controllala e inviala da ChatGPT, poi premi il microfono.": {
+    "it": "Bozza recuperata. Controllala e inviala da ChatGPT, poi premi il microfono.",
+    "en": "Draft recovered. Review and send it in ChatGPT, then tap the microphone.",
+    "fr": "Brouillon récupéré. Vérifiez-le et envoyez-le dans ChatGPT, puis touchez le microphone.",
+    "es": "Borrador recuperado. Revísalo y envíalo en ChatGPT; después pulsa el micrófono."
+  },
+  "Dettatura interrotta. Il testo è recuperabile dalle impostazioni.": {
+    "it": "Dettatura interrotta. Il testo è recuperabile dalle impostazioni.",
+    "en": "Dictation interrupted. Recover the text from settings.",
+    "fr": "Dictée interrompue. Le texte peut être récupéré dans les paramètres.",
+    "es": "Dictado interrumpido. Puedes recuperar el texto desde los ajustes."
+  },
+  "Audio fermo": {
+    "it": "Audio fermo",
+    "en": "Audio stopped",
+    "fr": "Audio arrêté",
+    "es": "Audio detenido"
+  },
+  "Se la lettura è finita, premi il microfono per riprendere.": {
+    "it": "Se la lettura è finita, premi il microfono per riprendere.",
+    "en": "If playback has finished, tap the microphone to resume.",
+    "fr": "Si la lecture est terminée, touchez le microphone pour reprendre.",
+    "es": "Si la lectura ha terminado, pulsa el micrófono para continuar."
+  },
+  "Lettura non confermata. Premi il microfono per riprendere l’ascolto.": {
+    "it": "Lettura non confermata. Premi il microfono per riprendere l’ascolto.",
+    "en": "Playback unconfirmed. Tap the microphone to resume listening.",
+    "fr": "Lecture non confirmée. Touchez le microphone pour reprendre l’écoute.",
+    "es": "Lectura sin confirmar. Pulsa el micrófono para volver a escuchar."
+  },
+  "Ti ascolto: microfono aperto. Sto parlando: lettura in corso e microfono spento. Il microfono di recupero aspetta che l’audio sia fermo. Naviga in ChatGPT riduce la finestra per scegliere progetti e chat.": {
+    "it": "Ti ascolto: microfono aperto. Sto parlando: lettura in corso e microfono spento. Il microfono di recupero aspetta che l’audio sia fermo. Naviga in ChatGPT riduce la finestra per scegliere progetti e chat.",
+    "en": "Listening: microphone on. Speaking: playback in progress, microphone off. Recovery waits for audio to stop. Browse ChatGPT shrinks the window to choose projects and chats.",
+    "fr": "À l’écoute : microphone actif. En lecture : microphone coupé. La reprise attend l’arrêt de l’audio. Naviguer dans ChatGPT réduit la fenêtre pour choisir un projet ou une conversation.",
+    "es": "Escuchando: micrófono activo. Hablando: lectura en curso y micrófono apagado. La recuperación espera a que se detenga el audio. Navegar por ChatGPT reduce la ventana para elegir proyectos y chats."
+  },
+  "Attivo il microfono": {
+    "it": "Attivo il microfono",
+    "en": "Starting microphone",
+    "fr": "Activation du microphone",
+    "es": "Activando micrófono"
+  },
+  "Se non si attiva, premi il microfono per riprovare.": {
+    "it": "Se non si attiva, premi il microfono per riprovare.",
+    "en": "If it does not start, tap the microphone to retry.",
+    "fr": "S’il ne démarre pas, touchez le microphone pour réessayer.",
+    "es": "Si no se activa, pulsa el micrófono para reintentar."
+  }
+}

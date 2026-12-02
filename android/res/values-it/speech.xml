@@ -1,0 +1,36 @@
+<resources>
+    <string-array name="speech_none"><item>Il telefono non ha un servizio di riconoscimento vocale disponibile.</item></string-array>
+    <string-array name="speech_unknown"><item>Non riesco a verificare i servizi vocali disponibili.</item></string-array>
+    <string-array name="speech_keep"><item>Mantieni il riconoscimento privato</item></string-array>
+    <string-array name="speech_call"><item>Servizio vocale del telefono · la voce potrebbe essere inviata online</item></string-array>
+    <string-array name="speech_audio"><item>Android segnala un problema con la registrazione audio.</item></string-array>
+    <string-array name="speech_busy"><item>Il servizio vocale è occupato. Riprova tra poco.</item></string-array>
+    <string-array name="speech_timeout"><item>Il servizio vocale non risponde.</item></string-array>
+    <string-array name="speech_network"><item>Il servizio vocale segnala un problema di rete.</item></string-array>
+    <string-array name="speech_network_timeout"><item>La richiesta di rete del servizio vocale è scaduta.</item></string-array>
+    <string-array name="speech_server"><item>Il servizio vocale segnala un errore del server.</item></string-array>
+    <string-array name="speech_disconnected"><item>Il servizio vocale si è disconnesso.</item></string-array>
+    <string-array name="speech_limit"><item>Troppe richieste al servizio vocale. Riprova tra poco.</item></string-array>
+    <string-array name="speech_permission"><item>Controlla il permesso del microfono per il servizio vocale nelle Impostazioni Android.</item></string-array>
+    <string-array name="speech_record_permission"><item>Apri My vocal voice e premi Inizia a parlare per autorizzare il microfono.</item></string-array>
+    <string-array name="speech_failed"><item>Il riconoscimento vocale non può continuare.</item></string-array>
+    <string-array name="speech_call_start"><item>Impossibile avviare la chiamata.</item></string-array>
+    <string-array name="speech_call_stopped"><item>Android ha fermato il servizio della chiamata.</item></string-array>
+    <string-array name="speech_setup"><item>Impossibile completare la preparazione della chiamata.</item></string-array>
+    <string-array name="speech_phone_missing"><item>Dati vocali non disponibili per %1$s. Controlla la lingua del servizio vocale del telefono.</item></string-array>
+    <string-array name="speech_phone_unsupported"><item>Il servizio vocale non supporta %1$s. Controlla le impostazioni vocali del telefono.</item></string-array>
+    <string-array name="speech_no_model"><item>Riconoscimento privato non disponibile per %1$s.</item></string-array>
+    <string-array name="speech_offer"><item>Vuoi usare il servizio vocale del telefono per questa chiamata?\n\nÈ separato da My vocal voice. Potrebbe inviare la voce via internet al fornitore, che potrebbe conservarla secondo le proprie regole.\n\nMantenere il riconoscimento privato termina questa chiamata. La scelta vale soltanto per questa chiamata e verrà richiesta di nuovo quando necessario.</item></string-array>
+    <string-array name="speech_no_private"><item>Riconoscimento vocale privato non disponibile su questo telefono.</item></string-array>
+    <string-array name="speech_pack"><item>Dati vocali privati non disponibili per %1$s. Controlla se puoi scaricare questa lingua nelle impostazioni vocali del telefono.</item></string-array>
+    <string-array name="speech_stop_hint"><item>Chiamata terminata. Apri My vocal voice per la diagnosi.</item></string-array>
+    <string-array name="speech_draft_hint"><item>Chiamata terminata. La bozza è nel campo messaggio e non è stata inviata.</item></string-array>
+    <string-array name="speech_left_hint"><item>Chiamata terminata: chat chiusa o telefono bloccato.</item></string-array>
+    <string-array name="stop_turn"><item>turno</item></string-array>
+    <string-array name="stop_resizing"><item>Era in corso un cambio di dimensione.</item></string-array>
+    <string-array name="stop_no_resize"><item>Nessun cambio di dimensione in corso.</item></string-array>
+    <string-array name="stop_draft"><item>le tue parole sono nel campo messaggio e non sono state inviate</item></string-array>
+    <string-array name="speech_use"><item>Usalo per questa chiamata</item></string-array>
+    <string-array name="speech_changed"><item>La lingua del telefono è cambiata. Avvia una nuova chiamata.</item></string-array>
+    <string-array name="speech_privacy"><item>My vocal voice non conserva registrazioni e non ha il permesso internet. Inizia con il riconoscimento sul dispositivo. Se non è disponibile, chiede prima di usare il servizio vocale del telefono, che potrebbe inviare la voce online. La scelta viene dimenticata al termine della chiamata.</item></string-array>
+</resources>
