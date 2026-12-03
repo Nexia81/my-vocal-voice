@@ -13,13 +13,14 @@ final class DeviceSpeech {
     private SpeechRecognizer mic;
     private int cycle, faults;
     private boolean started, ready, began, waitingFinal;
-    private long lastSignal;
+    private long lastSignal,readyAt;
+    private final AudioInputRoute route;
     private boolean phoneForCall;
     private AlertDialog choice;
     private Boolean privateAvailable;
     private int error;
     private String used="none", asked="none";
-    private int starts,readyCallbacks,manualRestarts;
+    private int starts,readyCallbacks,manualRestarts,beginnings,endings,partials,finals,noMatches;
     private String lastStart="none";
     private long restartAfter;
     private void signal(){lastSignal=SystemClock.elapsedRealtime();}
@@ -36,6 +37,7 @@ final class DeviceSpeech {
     void checkSession(){
         if(!live() || asking())return;
         if(!started){call.nativeMicRetry(450);return;}
+        if(route.lost()){fault(R.array.speech_audio);return;}
         long quiet=SystemClock.elapsedRealtime()-lastSignal;
         if((!ready && quiet>=8000) || (waitingFinal && quiet>=12000)){
             fault(R.array.speech_timeout);
@@ -43,7 +45,7 @@ final class DeviceSpeech {
             releaseMic();call.nativeMicRetry(450);
         }
     }
-    DeviceSpeech(Reader call){this.call=call;}
+    DeviceSpeech(Reader call){this.call=call;route=new AudioInputRoute(call);}
     private boolean live(){return call.speech==this && call.active();}
     void open() {
         try{privateAvailable=SpeechRecognizer.isOnDeviceRecognitionAvailable(call);}
@@ -106,7 +108,8 @@ final class DeviceSpeech {
         if(!live() || asking()){lastStart="notLiveOrChoice";return;}
         if(!call.stillInCall()){lastStart="focusUnavailable";call.nativeMicRetry(450);return;}
         if(SystemClock.elapsedRealtime()<restartAfter){lastStart="waitingForDisconnect";call.nativeMicRetry(restartAfter-SystemClock.elapsedRealtime());return;}
-        started=true;ready=began=waitingFinal=false;signal();
+        if(!route.prepare(SystemClock.elapsedRealtime())){lastStart="connectingHeadset";call.nativeMicRetry(150);return;}
+        started=true;ready=began=waitingFinal=false;readyAt=0;signal();
         starts++;lastStart="waitingForReady";
         final int ticket=++cycle;
         try{
@@ -118,10 +121,10 @@ final class DeviceSpeech {
                                          :SpeechRecognizer.createOnDeviceSpeechRecognizer(call);
             mic.setRecognitionListener(new RecognitionListener(){
                 private boolean valid(){return live() && ticket==cycle;}
-                public void onReadyForSpeech(Bundle b){if(valid()){ready=true;readyCallbacks++;lastStart="ready";signal();call.micOpen();}}
-                public void onBeginningOfSpeech(){if(valid()){ready=began=true;signal();call.voiceBegan();}} public void onRmsChanged(float x){if(valid() && ready){if(began && !waitingFinal)signal();call.microphoneLevel(x);}} public void onBufferReceived(byte[] b){}
-                public void onEndOfSpeech(){if(valid()){waitingFinal=true;signal();call.micFinished();}} public void onPartialResults(Bundle b){
-                    if(valid()){signal();call.partial(best(b));}
+                public void onReadyForSpeech(Bundle b){if(valid()){ready=true;readyAt=SystemClock.elapsedRealtime();readyCallbacks++;lastStart="ready";signal();call.micOpen();}}
+                public void onBeginningOfSpeech(){if(valid()){ready=began=true;beginnings++;signal();call.voiceBegan();}} public void onRmsChanged(float x){if(valid() && ready){if(began && !waitingFinal)signal();call.microphoneLevel(x);}} public void onBufferReceived(byte[] b){}
+                public void onEndOfSpeech(){if(valid()){waitingFinal=true;endings++;signal();call.micFinished();}} public void onPartialResults(Bundle b){
+                    if(valid()){partials++;signal();call.partial(best(b));}
                 } public void onEvent(int e,Bundle b){}
                 public void onError(int e){if(!valid())return;
                     error=e;
@@ -132,7 +135,7 @@ final class DeviceSpeech {
                         return;
                     }
                     if(e==SpeechRecognizer.ERROR_NO_MATCH || e==SpeechRecognizer.ERROR_SPEECH_TIMEOUT){
-                        cycle++;started=false;faults=0;call.missed();return;
+                        noMatches++;cycle++;started=false;faults=0;call.missed();return;
                     }
                     if(e==SpeechRecognizer.ERROR_AUDIO){fault(R.array.speech_audio);return;}
                     if(e==SpeechRecognizer.ERROR_RECOGNIZER_BUSY){fault(R.array.speech_busy);return;}
@@ -148,7 +151,7 @@ final class DeviceSpeech {
                 }
                 public void onResults(Bundle b){
                     if(!valid())return;
-                    started=false;faults=0;String words=best(b);
+                    finals++;started=false;faults=0;String words=best(b);
                     cycle++;
                     if(words.isEmpty()){
                         call.missed();return;
@@ -179,19 +182,22 @@ final class DeviceSpeech {
                 +" privateAvailable="+(privateAvailable==null?"unknown":privateAvailable?"1":"0")
                 +" started="+started+" ready="+ready+" waitingFinal="+waitingFinal+" starts="+starts+" readyCallbacks="+readyCallbacks
                 +" manualRestarts="+manualRestarts+" lastStart="+lastStart
-                +" fromFirstOverlayMs="+overlayMs+" fromCallBubbleMs="+callMs;
+                +" beginnings="+beginnings+" endings="+endings+" partials="+partials+" finals="+finals+" noMatches="+noMatches
+                +" began="+began+" readyAgeMs="+(readyAt==0?-1:SystemClock.elapsedRealtime()-readyAt)
+                +" fromFirstOverlayMs="+overlayMs+" fromCallBubbleMs="+callMs+"\n"+route.diagnostic();
     }
     private static String best(Bundle results){
         ArrayList<String> alternatives=results==null?null:results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
         return alternatives==null || alternatives.isEmpty() || alternatives.get(0)==null ? "" : alternatives.get(0).trim();
     }
     void releaseMic(){
-        cycle++;started=false;
+        cycle++;started=false;ready=false;readyAt=0;
         if(mic!=null){
             SpeechRecognizer old=mic;mic=null;
             try{old.cancel();}catch(RuntimeException gone){ /* Already disconnected. */ }
             try{old.destroy();}catch(RuntimeException gone){ /* Local reference was cleared. */ }
         }
+        route.release();
     }
     void close(){phoneForCall=false;dismiss();releaseMic();}
 }

@@ -138,6 +138,21 @@ final class UiStrings {
             case "Ti ascolto: microfono aperto. Sto parlando: lettura in corso e microfono spento. Il microfono di recupero aspetta che l’audio sia fermo. Naviga in ChatGPT riduce la finestra per scegliere progetti e chat.": return c.getString(R.string.ui_listening_microphone_on_speaking_playback_in_progress_m_e9e2bd);
             case "Attivo il microfono": return c.getString(R.string.ui_starting_microphone_ac3365);
             case "Se non si attiva, premi il microfono per riprovare.": return c.getString(R.string.ui_if_it_does_not_start_tap_the_microphone_to_retry_90a1a9);
+            case "Personalizzazione": return c.getString(R.string.ui_personalization_3bb867);
+            case "Tema, avatar e colori": return c.getString(R.string.ui_theme_avatar_and_colors_0d66db);
+            case "Menu e riconoscimento vocale": return c.getString(R.string.ui_menus_and_speech_recognition_d79b0b);
+            case "Conversazione": return c.getString(R.string.ui_conversation_24485a);
+            case "Pausa prima dell’invio": return c.getString(R.string.ui_pause_before_sending_b97d8c);
+            case "Scegli quanto aspettare quando smetti di parlare": return c.getString(R.string.ui_choose_how_long_to_wait_when_you_stop_speaking_0f5b98);
+            case "Come si usa": return c.getString(R.string.ui_how_to_use_fc46c5);
+            case "Avvio, cuffie e navigazione": return c.getString(R.string.ui_starting_headphones_and_navigation_e62d21);
+            case "Assistenza": return c.getString(R.string.ui_support_234f86);
+            case "Testo copiato": return c.getString(R.string.ui_text_copied_d91617);
+            case "Ultima sessione": return c.getString(R.string.ui_last_session_8bc33b);
+            case "Privacy e licenze": return c.getString(R.string.ui_privacy_and_licenses_e8c44a);
+            case "Finestra": return c.getString(R.string.ui_window_f09b8c);
+            case "Collega le cuffie prima di iniziare. Per Bluetooth abilita anche le chiamate nelle impostazioni delle cuffie. La lettura usa l’uscita multimediale scelta in Android.": return c.getString(R.string.ui_connect_your_headphones_before_starting_for_bluetooth_a_c01d01);
+            case "L’invio attende la pausa scelta e il microfono pronto. Se riprendi a parlare, il messaggio resta in attesa.": return c.getString(R.string.ui_sending_waits_for_the_selected_pause_and_a_ready_microp_f31a8e);
             default: return text;
         }
     }

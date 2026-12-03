@@ -133,4 +133,19 @@
     <string name="ui_listening_microphone_on_speaking_playback_in_progress_m_e9e2bd">À l’écoute : microphone actif. En lecture : microphone coupé. La reprise attend l’arrêt de l’audio. Naviguer dans ChatGPT réduit la fenêtre pour choisir un projet ou une conversation.</string>
     <string name="ui_starting_microphone_ac3365">Activation du microphone</string>
     <string name="ui_if_it_does_not_start_tap_the_microphone_to_retry_90a1a9">S’il ne démarre pas, touchez le microphone pour réessayer.</string>
+    <string name="ui_personalization_3bb867">Personnalisation</string>
+    <string name="ui_theme_avatar_and_colors_0d66db">Thème, avatar et couleurs</string>
+    <string name="ui_menus_and_speech_recognition_d79b0b">Menus et reconnaissance vocale</string>
+    <string name="ui_conversation_24485a">Conversation</string>
+    <string name="ui_pause_before_sending_b97d8c">Pause avant l’envoi</string>
+    <string name="ui_choose_how_long_to_wait_when_you_stop_speaking_0f5b98">Choisissez le délai après avoir fini de parler</string>
+    <string name="ui_how_to_use_fc46c5">Mode d’emploi</string>
+    <string name="ui_starting_headphones_and_navigation_e62d21">Démarrage, casque et navigation</string>
+    <string name="ui_support_234f86">Assistance</string>
+    <string name="ui_text_copied_d91617">Texte copié</string>
+    <string name="ui_last_session_8bc33b">Dernière session</string>
+    <string name="ui_privacy_and_licenses_e8c44a">Confidentialité et licences</string>
+    <string name="ui_window_f09b8c">Fenêtre</string>
+    <string name="ui_connect_your_headphones_before_starting_for_bluetooth_a_c01d01">Connectez le casque avant de commencer. Pour le Bluetooth, activez aussi les appels dans ses réglages. La lecture utilise la sortie multimédia choisie dans Android.</string>
+    <string name="ui_sending_waits_for_the_selected_pause_and_a_ready_microp_f31a8e">L’envoi attend la pause choisie et un microphone prêt. Si vous reprenez la parole, le message attend.</string>
 </resources>

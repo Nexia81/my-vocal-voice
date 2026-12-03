@@ -17,9 +17,28 @@ public final class VoiceProbe extends BroadcastReceiver {
             String action=intent.getStringExtra("action");
             if("start".equals(action)){
                 if(r.active())r.end(Reader.ENDED);
+                FixtureRecognitionService.silenceCycles=intent.getBooleanExtra("silenceCycles",false);
                 a.configure(intent.getIntExtra("progress",100),intent.getBooleanExtra("audio",false),intent.getBooleanExtra("stall",false),intent.getBooleanExtra("compact",false));
                 r.prefs().edit().putBoolean("accessNoteUnderstood",true).apply();
-                java.lang.reflect.Method method=Reader.class.getDeclaredMethod("startFromChat");method.setAccessible(true);method.invoke(r);
+                // Stabilize the emulator's window subscription before the simulated system tap.
+                android.accessibilityservice.AccessibilityServiceInfo info=r.getServiceInfo();
+                info.flags|=android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS;r.setServiceInfo(info);
+                java.lang.reflect.Method method=Reader.class.getDeclaredMethod("startFromChat");method.setAccessible(true);
+                new android.os.Handler(r.getMainLooper()).postDelayed(()->{
+                    try{method.invoke(r);}catch(ReflectiveOperationException failure){r.end("Fixture start failed");}
+                },300);
+            }
+            if("speech".equals(action)){
+                String event=intent.getStringExtra("event");
+                android.speech.RecognitionService.Callback callback=FixtureRecognitionService.current;
+                if(callback==null)throw new IllegalStateException("No recognition callback");
+                if("begin".equals(event))callback.beginningOfSpeech();
+                if("end".equals(event))callback.endOfSpeech();
+                if("final".equals(event)){
+                    android.os.Bundle result=new android.os.Bundle();
+                    result.putStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION,new java.util.ArrayList<>(java.util.Arrays.asList("fixture dictated segment")));
+                    callback.results(result);
+                }
             }
             if("finishAudio".equals(action)){VoiceFixtureActivity.audioActive=false;a.progress=100;a.root.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED);}
             if("end".equals(action) && r.active())r.end(Reader.ENDED);

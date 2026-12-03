@@ -67,6 +67,10 @@ public final class Home extends Activity {
         super.onResume();render();
         if(getIntent().getBooleanExtra("settings",false)){getIntent().removeExtra("settings");settings();}
     }
+    @Override protected void onNewIntent(Intent intent){
+        super.onNewIntent(intent);setIntent(intent);
+        if(intent.getBooleanExtra("settings",false)){intent.removeExtra("settings");settings();}
+    }
     static boolean acknowledged(SharedPreferences prefs){
         return prefs.getBoolean("accessNoteUnderstood",false);
     }
@@ -280,30 +284,46 @@ public final class Home extends Activity {
         if(photoDialog!=null)photoDialog.dismiss();super.onDestroy();
     }
     private void settings(){
-        LinearLayout options=new LinearLayout(this);options.setOrientation(LinearLayout.VERTICAL);
-        options.setPadding(dp(20),dp(12),dp(20),dp(12));
-        options.addView(Whisper.button(this,"Lingue",false,this::languages));
-        options.addView(Whisper.button(this,"Aspetto e foto",false,this::appearance));
-        options.addView(Whisper.button(this,"Apri Accessibilità",false,this::openAccessibilitySettings));
+        SettingsPanel menu=new SettingsPanel(this);
+        android.app.AlertDialog dialog=new android.app.AlertDialog.Builder(this).setTitle(tr("Impostazioni"))
+            .setView(menu.scroll()).setPositiveButton(tr("Fatto"),null).create();
         String check=Reader.current==null?tr("Accessibilità da attivare"):checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED?tr("Microfono da autorizzare"):tr("Accessibilità attiva · microfono autorizzato");
-        options.addView(Whisper.text(this,check,14,false));
-        options.addView(Whisper.text(this,"Apri ChatGPT con il campo vuoto, poi tocca il collegamento Accessibilità di My vocal voice. Per terminare usa la cornetta rossa.",16,false));
-        options.addView(Whisper.text(this,"Ti ascolto: microfono aperto. Sto parlando: lettura in corso e microfono spento. Il microfono di recupero aspetta che l’audio sia fermo. Naviga in ChatGPT riduce la finestra per scegliere progetti e chat.",15,false));
-        if(Reader.stopLine!=null)options.addView(Whisper.text(this,Reader.stopLine,15,false));
-        if(Reader.verifiedListing!=null){
-            options.addView(Whisper.button(this,Reader.saved==null?tr("Salva diagnosi in Download"):Reader.descriptionStatus,false,()->{saveListing();settings();}));
-        }
-        if(Reader.pendingWords!=null)options.addView(Whisper.button(this,"Copia testo recuperato",false,()->{
+        menu.note(check);
+        menu.heading("Personalizzazione");
+        menu.row("Aspetto e foto","Tema, avatar e colori",()->{dialog.dismiss();appearance();});
+        menu.row("Lingue","Menu e riconoscimento vocale",()->{dialog.dismiss();languages();});
+        menu.heading("Conversazione");
+        menu.row("Pausa prima dell’invio","Scegli quanto aspettare quando smetti di parlare",()->{dialog.dismiss();pauseSettings();});
+        menu.row("Come si usa","Avvio, cuffie e navigazione",()->{dialog.dismiss();instructions();});
+        menu.heading("Assistenza");
+        menu.row("Apri Accessibilità",null,()->{dialog.dismiss();openAccessibilitySettings();});
+        if(Reader.verifiedListing!=null)menu.row("Salva diagnosi in Download",null,()->{
+            saveListing();dialog.dismiss();settings();
+        });
+        if(Reader.saved!=null)menu.note(Reader.descriptionStatus);
+        if(Reader.pendingWords!=null)menu.row("Copia testo recuperato",null,()->{
             getSystemService(android.content.ClipboardManager.class).setPrimaryClip(android.content.ClipData.newPlainText("My vocal voice",Reader.pendingWords));
-        }));
-        TextView heading=new TextView(this);heading.setText(tr("Send after this much quiet"));options.addView(heading);
-        pauseControl(options);
-        TextView note=new TextView(this);note.setText(getString(R.string.permission_text,SpeechText.get(this,R.array.speech_privacy))+"\n\n"+getString(R.string.terms_text));
-        options.addView(note);
-        options.addView(Whisper.text(this,"Derivata da Black Bubble · Sin & Sarah · licenza MIT",14,false));
-        ScrollView scroll=new ScrollView(this);scroll.addView(options);
-        new android.app.AlertDialog.Builder(this).setTitle(tr("Access and call settings")).setView(scroll)
-            .setPositiveButton(tr("done"),null).show();
+            Toast.makeText(this,tr("Testo copiato"),Toast.LENGTH_SHORT).show();
+        });
+        if(Reader.stopLine!=null)menu.row("Ultima sessione",null,()->message("Ultima sessione",Reader.stopLine));
+        menu.row("Privacy e licenze",null,()->message("Privacy e licenze",getString(R.string.permission_text,SpeechText.get(this,R.array.speech_privacy))+"\n\n"+getString(R.string.terms_text)+"\n\n"+tr("Derivata da Black Bubble · Sin & Sarah · licenza MIT")));
+        dialog.show();menu.style(dialog);
+    }
+    private void message(String title,String text){
+        SettingsPanel menu=new SettingsPanel(this);menu.note(text);
+        android.app.AlertDialog dialog=new android.app.AlertDialog.Builder(this).setTitle(tr(title)).setView(menu.scroll()).setPositiveButton(tr("Chiudi"),null).create();
+        dialog.show();menu.style(dialog);
+    }
+    private void instructions(){
+        message("Come si usa",tr("Apri ChatGPT con il campo vuoto, poi tocca il collegamento Accessibilità di My vocal voice. Per terminare usa la cornetta rossa.")+"\n\n"+
+            tr("Ti ascolto: microfono aperto. Sto parlando: lettura in corso e microfono spento. Il microfono di recupero aspetta che l’audio sia fermo. Naviga in ChatGPT riduce la finestra per scegliere progetti e chat.")+"\n\n"+
+            tr("Collega le cuffie prima di iniziare. Per Bluetooth abilita anche le chiamate nelle impostazioni delle cuffie. La lettura usa l’uscita multimediale scelta in Android."));
+    }
+    private void pauseSettings(){
+        SettingsPanel menu=new SettingsPanel(this);menu.note("Send after this much quiet");pauseControl(menu.body);
+        menu.note("L’invio attende la pausa scelta e il microfono pronto. Se riprendi a parlare, il messaggio resta in attesa.");
+        android.app.AlertDialog dialog=new android.app.AlertDialog.Builder(this).setTitle(tr("Pausa prima dell’invio")).setView(menu.scroll()).setPositiveButton(tr("Fatto"),null).create();
+        dialog.show();menu.style(dialog);
     }
     static int pauseSeconds(SharedPreferences prefs){
         int seconds=prefs.getInt("pauseSeconds",2);
@@ -316,7 +336,9 @@ public final class Home extends Activity {
         choices.setOrientation(LinearLayout.HORIZONTAL);
         for(int seconds:new int[]{2,3,5}){
             RadioButton choice=new RadioButton(this);
-            choice.setText(seconds+" sec");
+            choice.setText(seconds+" sec");choice.setTextColor(0xffece9e3);
+            choice.setButtonTintList(android.content.res.ColorStateList.valueOf(Appearance.accent(this)));
+            choice.setMinHeight(dp(48));
             choices.addView(choice);
             choice.setChecked(seconds==selected);
             choice.setOnClickListener(v->prefs.edit().putInt("pauseSeconds",seconds).apply());

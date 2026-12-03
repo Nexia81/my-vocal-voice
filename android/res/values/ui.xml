@@ -133,4 +133,19 @@
     <string name="ui_listening_microphone_on_speaking_playback_in_progress_m_e9e2bd">Listening: microphone on. Speaking: playback in progress, microphone off. Recovery waits for audio to stop. Browse ChatGPT shrinks the window to choose projects and chats.</string>
     <string name="ui_starting_microphone_ac3365">Starting microphone</string>
     <string name="ui_if_it_does_not_start_tap_the_microphone_to_retry_90a1a9">If it does not start, tap the microphone to retry.</string>
+    <string name="ui_personalization_3bb867">Personalization</string>
+    <string name="ui_theme_avatar_and_colors_0d66db">Theme, avatar and colors</string>
+    <string name="ui_menus_and_speech_recognition_d79b0b">Menus and speech recognition</string>
+    <string name="ui_conversation_24485a">Conversation</string>
+    <string name="ui_pause_before_sending_b97d8c">Pause before sending</string>
+    <string name="ui_choose_how_long_to_wait_when_you_stop_speaking_0f5b98">Choose how long to wait when you stop speaking</string>
+    <string name="ui_how_to_use_fc46c5">How to use</string>
+    <string name="ui_starting_headphones_and_navigation_e62d21">Starting, headphones and navigation</string>
+    <string name="ui_support_234f86">Support</string>
+    <string name="ui_text_copied_d91617">Text copied</string>
+    <string name="ui_last_session_8bc33b">Last session</string>
+    <string name="ui_privacy_and_licenses_e8c44a">Privacy and licenses</string>
+    <string name="ui_window_f09b8c">Window</string>
+    <string name="ui_connect_your_headphones_before_starting_for_bluetooth_a_c01d01">Connect your headphones before starting. For Bluetooth, also enable calls in the headset settings. Read Aloud uses the media output selected in Android.</string>
+    <string name="ui_sending_waits_for_the_selected_pause_and_a_ready_microp_f31a8e">Sending waits for the selected pause and a ready microphone. If you resume speaking, the message waits.</string>
 </resources>

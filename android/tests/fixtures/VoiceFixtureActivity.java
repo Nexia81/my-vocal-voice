@@ -33,7 +33,7 @@ public final class VoiceFixtureActivity extends Activity {
         rows.setOrientation(1);rows.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);root.addView(rows,new LinearLayout.LayoutParams(-1,0,1));
         TextView response=new TextView(this);response.setText("fixture completed response");rows.addView(response);
         LinearLayout composer=vertical();root.addView(composer);
-        EditText box=new EditText(this);box.setHint("Message");composer.addView(box);
+        EditText box=new EditText(this);box.setShowSoftInputOnFocus(false);box.setHint("Message");composer.addView(box);
         button(composer,"Attachment",()->{});button(composer,"Dictation",()->{});if(!compact)button(composer,"Start a voice conversation",()->{});
         if(compact){
             LinearLayout navigation=new LinearLayout(this){@Override public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info){super.onInitializeAccessibilityNodeInfo(info);info.setCollectionInfo(AccessibilityNodeInfo.CollectionInfo.obtain(1,3,false));}};

@@ -354,17 +354,19 @@ public final class Reader extends AccessibilityService {
     }
     private void overlaySettings(){
         if(!active() || callSettings!=null)return;
+        SettingsPanel menu=new SettingsPanel(this);
+        menu.heading("Finestra");
+        menu.row(fullSize()?"Riduci":"Espandi",null,()->{callSettings.dismiss();changeSize();});
+        menu.heading("Conversazione");
+        menu.row("Recupera testo come bozza",null,()->{callSettings.dismiss();restoreWords();});
+        menu.row("Impostazioni complete · termina la chiamata",null,()->{
+            callSettings.dismiss();end(ENDED);
+            startActivity(new Intent(this,Home.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("settings",true));
+        });
         callSettings=new android.app.AlertDialog.Builder(this).setTitle(I18n.text(this,"Impostazioni"))
-            .setItems(new String[]{I18n.text(this,fullSize()?"Riduci":"Espandi"),I18n.text(this,"Recupera testo come bozza"),I18n.text(this,"Impostazioni complete · termina la chiamata")},(d,which)->{
-                if(which==0)changeSize();
-                else if(which==1)restoreWords();
-                else{
-                    end(ENDED);
-                    startActivity(new Intent(this,Home.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("settings",true));
-                }
-            }).setNegativeButton(I18n.text(this,"Chiudi"),null).create();
+            .setView(menu.scroll()).setNegativeButton(I18n.text(this,"Chiudi"),null).create();
         callSettings.getWindow().setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
-        callSettings.setOnDismissListener(d->callSettings=null);callSettings.show();
+        callSettings.setOnDismissListener(d->callSettings=null);callSettings.show();menu.style(callSettings);
     }
     private void changeSize(){
         if(!active() || awaitingChat || (!ordinary() && !manualPrompt))return;

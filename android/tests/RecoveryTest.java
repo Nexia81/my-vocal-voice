@@ -15,14 +15,15 @@ public final class RecoveryTest {
         check(PlayerProgress.complete("Riproduzione completata"));
         check(!PlayerProgress.complete("Pausa"));
         check(!PlayerProgress.complete(null));
-        check(SpeechDeadline.afterFinal(4000,3000,3500,2)==5500);
-        check(SpeechDeadline.afterFinal(9000,3000,3500,2)==9350);
+        check(SpeechDeadline.afterFinal(4000,3000,3500,2)==6000);
+        check(SpeechDeadline.afterFinal(9000,3000,3500,2)==11000);
         check(SpeechDeadline.afterFinal(1000,0,1000,5)==6000);
-        check(SpeechDeadline.afterFinal(4000,3000,3999,3)==6999);
+        check(SpeechDeadline.afterFinal(4000,3000,3999,3)==7000);
         check(!SpeechDeadline.sendAllowed(true,false,false,9000,5000));
         check(!SpeechDeadline.sendAllowed(true,true,true,9000,5000));
         check(!SpeechDeadline.sendAllowed(true,false,true,4999,5000));
         check(SpeechDeadline.sendAllowed(true,false,true,5000,5000));
+        check(SpeechDeadline.afterFinal(9000,0,1000,3)==12000);
         check(OverlayPosition.pixel(.5f,1000)==500);
         check(OverlayPosition.pixel(2,1000)==1000);
         check(OverlayPosition.pixel(-1,1000)==0);

@@ -802,5 +802,95 @@
     "en": "If it does not start, tap the microphone to retry.",
     "fr": "S’il ne démarre pas, touchez le microphone pour réessayer.",
     "es": "Si no se activa, pulsa el micrófono para reintentar."
+  },
+  "Personalizzazione": {
+    "it": "Personalizzazione",
+    "en": "Personalization",
+    "fr": "Personnalisation",
+    "es": "Personalización"
+  },
+  "Tema, avatar e colori": {
+    "it": "Tema, avatar e colori",
+    "en": "Theme, avatar and colors",
+    "fr": "Thème, avatar et couleurs",
+    "es": "Tema, avatar y colores"
+  },
+  "Menu e riconoscimento vocale": {
+    "it": "Menu e riconoscimento vocale",
+    "en": "Menus and speech recognition",
+    "fr": "Menus et reconnaissance vocale",
+    "es": "Menús y reconocimiento de voz"
+  },
+  "Conversazione": {
+    "it": "Conversazione",
+    "en": "Conversation",
+    "fr": "Conversation",
+    "es": "Conversación"
+  },
+  "Pausa prima dell’invio": {
+    "it": "Pausa prima dell’invio",
+    "en": "Pause before sending",
+    "fr": "Pause avant l’envoi",
+    "es": "Pausa antes de enviar"
+  },
+  "Scegli quanto aspettare quando smetti di parlare": {
+    "it": "Scegli quanto aspettare quando smetti di parlare",
+    "en": "Choose how long to wait when you stop speaking",
+    "fr": "Choisissez le délai après avoir fini de parler",
+    "es": "Elige cuánto esperar cuando dejas de hablar"
+  },
+  "Come si usa": {
+    "it": "Come si usa",
+    "en": "How to use",
+    "fr": "Mode d’emploi",
+    "es": "Cómo usarla"
+  },
+  "Avvio, cuffie e navigazione": {
+    "it": "Avvio, cuffie e navigazione",
+    "en": "Starting, headphones and navigation",
+    "fr": "Démarrage, casque et navigation",
+    "es": "Inicio, auriculares y navegación"
+  },
+  "Assistenza": {
+    "it": "Assistenza",
+    "en": "Support",
+    "fr": "Assistance",
+    "es": "Ayuda"
+  },
+  "Testo copiato": {
+    "it": "Testo copiato",
+    "en": "Text copied",
+    "fr": "Texte copié",
+    "es": "Texto copiado"
+  },
+  "Ultima sessione": {
+    "it": "Ultima sessione",
+    "en": "Last session",
+    "fr": "Dernière session",
+    "es": "Última sesión"
+  },
+  "Privacy e licenze": {
+    "it": "Privacy e licenze",
+    "en": "Privacy and licenses",
+    "fr": "Confidentialité et licences",
+    "es": "Privacidad y licencias"
+  },
+  "Finestra": {
+    "it": "Finestra",
+    "en": "Window",
+    "fr": "Fenêtre",
+    "es": "Ventana"
+  },
+  "Collega le cuffie prima di iniziare. Per Bluetooth abilita anche le chiamate nelle impostazioni delle cuffie. La lettura usa l’uscita multimediale scelta in Android.": {
+    "it": "Collega le cuffie prima di iniziare. Per Bluetooth abilita anche le chiamate nelle impostazioni delle cuffie. La lettura usa l’uscita multimediale scelta in Android.",
+    "en": "Connect your headphones before starting. For Bluetooth, also enable calls in the headset settings. Read Aloud uses the media output selected in Android.",
+    "fr": "Connectez le casque avant de commencer. Pour le Bluetooth, activez aussi les appels dans ses réglages. La lecture utilise la sortie multimédia choisie dans Android.",
+    "es": "Conecta los auriculares antes de empezar. Para Bluetooth, activa también las llamadas en sus ajustes. La lectura usa la salida multimedia elegida en Android."
+  },
+  "L’invio attende la pausa scelta e il microfono pronto. Se riprendi a parlare, il messaggio resta in attesa.": {
+    "it": "L’invio attende la pausa scelta e il microfono pronto. Se riprendi a parlare, il messaggio resta in attesa.",
+    "en": "Sending waits for the selected pause and a ready microphone. If you resume speaking, the message waits.",
+    "fr": "L’envoi attend la pause choisie et un microphone prêt. Si vous reprenez la parole, le message attend.",
+    "es": "El envío espera la pausa elegida y el micrófono listo. Si vuelves a hablar, el mensaje espera."
   }
 }

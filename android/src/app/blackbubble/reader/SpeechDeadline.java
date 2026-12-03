@@ -5,6 +5,7 @@ final class SpeechDeadline {
         return words && !waitingResult && microphoneReady && now>=deadline;
     }
     static long afterFinal(long now,long ended,long activity,int pauseSeconds){
-        return Math.max(now+350,Math.max(ended==0?now:ended,activity)+pauseSeconds*1000L);
+        // A final result is a recognizer segment, not proof the user finished.
+        return Math.max(now,Math.max(ended,activity))+pauseSeconds*1000L;
     }
 }

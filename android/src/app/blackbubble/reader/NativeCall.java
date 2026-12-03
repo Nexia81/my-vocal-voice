@@ -46,7 +46,7 @@ final class NativeCall {
     private int sampledHeight,sampledWidth,rowProof,candidateProof,readProof;
     private static final int NO_PROOF=0, INDEX=1, RANGE=2, WHOLE=3, CHAIN=4, STREAM_CHAIN=5, MOUNTED_TURN=7, END_PAIR=8, WITNESSED_TURN=9;
     String replyEvidence(){
-        String playback="Playback: audioActive="+audioClock.active+" audioSeen="+audioClock.seen+" step="+step+" progressSource="+progressSource+" playControl="+lastTransportPlay+" pauseControl="+lastTransportPause+" userPaused="+userPaused+" resumeGate="+resumeGate+" last="+playbackEvent+" turn="+playbackTurn+" positionThousandthsPercent="+playbackPosition+
+        String playback="Dictation: confirmedChars="+confirmed.length()+" provisionalChars="+provisional.length()+" awaitingResult="+awaitingResult+" sendInMs="+(sendAfter==0?-1:Math.max(0,sendAfter-now()))+"\nPlayback: audioActive="+audioClock.active+" audioSeen="+audioClock.seen+" step="+step+" progressSource="+progressSource+" playControl="+lastTransportPlay+" pauseControl="+lastTransportPause+" userPaused="+userPaused+" resumeGate="+resumeGate+" last="+playbackEvent+" turn="+playbackTurn+" positionThousandthsPercent="+playbackPosition+
                 " elapsedMs="+playbackElapsed+" lastUnconfirmedExit="+lastEarlyExit+" exitTurn="+earlyTurn+
                 " exitPositionThousandthsPercent="+earlyPosition+" exitElapsedMs="+earlyElapsed+" disappearances="+disappearanceCount+" sub100Closes="+lowCloseCount+" lastSub100CloseTurn="+lowCloseTurn+
                 " lastSub100ClosePosition="+lowClosePosition+" lastSub100CloseMs="+lowCloseElapsed+" unreadRun="+unreadRun+"\nPlayer snapshot: "+playerSnapshot+"\n";

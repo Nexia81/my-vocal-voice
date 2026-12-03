@@ -1,8 +1,8 @@
 # My vocal voice — installazione e primo utilizzo
 
-Guida per un APK compilato dai sorgenti di questa repository. L’APK non è incluso: partire da [Compilazione](COMPILAZIONE_IT.md). Versione di riferimento: **0.8**, aggiornata il **3 dicembre 2026**.
+Guida per un APK compilato dai sorgenti di questa repository. L’APK non è incluso: partire da [Compilazione](COMPILAZIONE_IT.md). Versione di riferimento: **0.10**, aggiornata il **3 dicembre 2026**.
 
-**Stato della 0.7:** l’utente ha confermato il funzionamento per diversi messaggi consecutivi su Samsung A55 / One UI 9. La conferma riguarda la UI precedente di ChatGPT. La 0.8 aggiunge il riconoscimento del nuovo campo compatto; l’utente ne ha confermato il funzionamento sul telefono il 3 dicembre 2026. Grafica e tempi della dettatura restano invariati.
+**Stato della 0.7:** l’utente ha confermato il funzionamento per diversi messaggi consecutivi su Samsung A55 / One UI 9. La conferma riguarda la UI precedente di ChatGPT. La 0.8 ha ripristinato il funzionamento con la nuova UI ChatGPT, confermato dall’utente il 3 dicembre. La 0.9 ha introdotto un blocco della dettatura segnalato dall’utente. La 0.10 corregge il requisito di attesa dopo i riavvii del riconoscitore, conservando il menu riordinato. L’utente ha confermato il ripristino del funzionamento sul telefono il 3 dicembre 2026. Il comportamento non è garantito per tutti i modelli di cuffie.
 
 ## Se hai già installato l’app
 
@@ -40,7 +40,7 @@ L’app è indipendente da OpenAI ed è una variante di Black Bubble di Sin & Sa
 - App ufficiale **ChatGPT**, installata e con accesso al proprio account già effettuato.
 - Connessione internet per ChatGPT.
 - Un servizio di riconoscimento vocale che supporti la lingua scelta.
-- Il file **My-vocal-voice-0.8.apk**, compilato localmente o ricevuto da un distributore attendibile.
+- Il file **My-vocal-voice-0.10.apk**, compilato localmente o ricevuto da un distributore attendibile.
 
 Le indicazioni si riferiscono soprattutto ai Samsung Galaxy. I nomi delle voci possono cambiare con la versione di Android o One UI. Il funzionamento della versione 0.2 è stato confermato dall’utente su Samsung A55 con One UI 9; non è una garanzia per ogni modello o versione di ChatGPT.
 
@@ -72,7 +72,7 @@ Questa funzione è distinta sia dal permesso “app sconosciute” sia da Google
 
 Se compare **“Analisi dell’app consigliata”**, premi **Analizza l’app**, attendi l’esito e procedi con **Installa/Aggiorna** soltanto se consentito. È una richiesta di controllo di un APK sconosciuto a Google, distinta dal blocco riportato sotto: per questo avviso non serve disattivare Play Protect. Se la scansione segnala un problema, conserva il messaggio e chiedi assistenza. [Spiegazione ufficiale Google](https://developers.google.com/android/play-protect/warning-dev-guidance#app_scan_recommended).
 
-Dopo l’aggiornamento puoi verificare la versione in **Impostazioni → Applicazioni → My vocal voice → Informazioni app**: la versione di questa guida è **0.8-local**. La posizione della versione può variare in base al telefono.
+Dopo l’aggiornamento puoi verificare la versione in **Impostazioni → Applicazioni → My vocal voice → Informazioni app**: la versione di questa guida è **0.10-local**. La posizione della versione può variare in base al telefono.
 
 Un blocco relativo ai permessi sensibili può riguardare app esterne che richiedono Accessibilità; da solo non certifica la sicurezza del file.
 
@@ -156,7 +156,7 @@ L’utente ha segnalato che questo passaggio ha risolto il problema sul proprio 
 
 L’avvio dalla schermata di My vocal voice resta disponibile su altre configurazioni: premendo Inizia a parlare puoi poi aprire un progetto e scegliere la chat desiderata. La piccola finestra che invita ad aprire ChatGPT è uno stato di attesa: parla soltanto dopo il tono e Ti ascolto.
 
-Di norma il messaggio parte dopo circa **2 secondi di silenzio**. In **Impostazioni e collegamento** puoi scegliere una pausa di 2, 3 o 5 secondi.
+La pausa predefinita è di **2 secondi**. Dopo ogni segmento della dettatura, l’invio aspetta la pausa selezionata e un microfono pronto. I tentativi silenziosi senza nuove parole non richiedono un’altra intera pausa dopo ogni riavvio. Riprendere a parlare mantiene l’invio in attesa. In **Impostazioni → Conversazione → Pausa prima dell’invio** puoi scegliere una pausa di 2, 3 o 5 secondi.
 
 Durante l’uso tieni ChatGPT in primo piano e lo schermo acceso e sbloccato. Quando compare **Sto parlando**, ascolta la risposta e attendi il ritorno a **Ti ascolto** prima di intervenire.
 
@@ -194,6 +194,16 @@ Durante la lettura la sfera pulsa e il cerchio luminoso ruota nel colore del tem
 Premi la **cornetta rossa in basso**. Uscire dalla chat o bloccare il telefono interrompe la chiamata. La rotellina durante la chiamata permette di ridurre/espandere la schermata; la voce **Impostazioni complete · termina la chiamata** chiude prima la chiamata e apre i menu completi.
 
 Per le chiamate successive sul Samsung provato: apri ChatGPT nella conversazione con il campo vuoto, **tocca il collegamento laterale di Accessibilità di My vocal voice** e attendi Ti ascolto. Le autorizzazioni non vanno riconfigurate ogni volta, salvo richieste o revoche di Android.
+
+## Cuffie Bluetooth
+
+1. Collega le cuffie prima di iniziare la chiamata.
+2. In Android → Bluetooth → impostazioni delle cuffie, controlla che siano abilitati **Audio chiamate** e **Audio multimediale** (i nomi possono variare).
+3. Per la risposta di ChatGPT, verifica anche l’uscita multimediale scelta dal telefono e il volume multimediale.
+4. Dalla 0.9 l’app prova ad attivare il percorso Bluetooth per l’ascolto e lo rilascia prima della lettura. Non sposta automaticamente l’uscita multimediale di ChatGPT.
+5. Se non funziona, termina e salva la diagnosi. Specifica se non viene riconosciuta la tua voce, se non senti la risposta, oppure entrambe le cose. Le righe Speech stop e Audio input aiutano a distinguere i casi.
+
+Le verifiche automatiche del percorso audio usano dispositivi simulati; la conferma d’uso sul telefono non estende il collaudo a ogni modello di cuffie.
 
 ## Problemi comuni
 
