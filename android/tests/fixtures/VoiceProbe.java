@@ -17,7 +17,7 @@ public final class VoiceProbe extends BroadcastReceiver {
             String action=intent.getStringExtra("action");
             if("start".equals(action)){
                 if(r.active())r.end(Reader.ENDED);
-                a.configure(intent.getIntExtra("progress",100),intent.getBooleanExtra("audio",false),intent.getBooleanExtra("stall",false));
+                a.configure(intent.getIntExtra("progress",100),intent.getBooleanExtra("audio",false),intent.getBooleanExtra("stall",false),intent.getBooleanExtra("compact",false));
                 r.prefs().edit().putBoolean("accessNoteUnderstood",true).apply();
                 java.lang.reflect.Method method=Reader.class.getDeclaredMethod("startFromChat");method.setAccessible(true);method.invoke(r);
             }

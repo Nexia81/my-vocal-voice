@@ -1,8 +1,8 @@
 # My vocal voice — installazione e primo utilizzo
 
-Guida per un APK compilato dai sorgenti di questa repository. L’APK non è incluso: partire da [Compilazione](COMPILAZIONE_IT.md). Versione di riferimento: **0.7**, aggiornata il **2 dicembre 2026**.
+Guida per un APK compilato dai sorgenti di questa repository. L’APK non è incluso: partire da [Compilazione](COMPILAZIONE_IT.md). Versione di riferimento: **0.8**, aggiornata il **3 dicembre 2026**.
 
-**Stato della 0.7:** l’utente ha confermato il funzionamento per diversi messaggi consecutivi su Samsung A55 / One UI 9. La versione resta invariata; è annotata per il futuro soltanto una lieve maggiore attesa nel riconoscere la fine del parlato.
+**Stato della 0.7:** l’utente ha confermato il funzionamento per diversi messaggi consecutivi su Samsung A55 / One UI 9. La conferma riguarda la UI precedente di ChatGPT. La 0.8 aggiunge il riconoscimento del nuovo campo compatto; l’utente ne ha confermato il funzionamento sul telefono il 3 dicembre 2026. Grafica e tempi della dettatura restano invariati.
 
 ## Se hai già installato l’app
 
@@ -17,6 +17,8 @@ Guida per un APK compilato dai sorgenti di questa repository. L’APK non è inc
 Un aggiornamento con lo stesso pacchetto e la stessa firma conserva normalmente foto, colori, lingua e autorizzazioni. **Non disinstallare l’app e non cancellarne i dati** per aggiornarla: perderesti le impostazioni locali. Anche Same Room 0.1 può essere aggiornato a questa versione.
 
 Play Protect o il permesso di installazione possono chiedere un nuovo intervento anche durante un aggiornamento: usa le relative sezioni solo se compare un blocco.
+
+Con la nuova interfaccia ChatGPT, per scegliere un progetto apri **Altro → Progetti**, poi la conversazione. Il pulsante di navigazione di My vocal voice lascia la scelta a te; premi il suo microfono dopo aver aperto la chat. Anche la struttura precedente resta supportata.
 
 ## Che cosa fa
 
@@ -38,7 +40,7 @@ L’app è indipendente da OpenAI ed è una variante di Black Bubble di Sin & Sa
 - App ufficiale **ChatGPT**, installata e con accesso al proprio account già effettuato.
 - Connessione internet per ChatGPT.
 - Un servizio di riconoscimento vocale che supporti la lingua scelta.
-- Il file **My-vocal-voice-0.7.apk**, compilato localmente o ricevuto da un distributore attendibile.
+- Il file **My-vocal-voice-0.8.apk**, compilato localmente o ricevuto da un distributore attendibile.
 
 Le indicazioni si riferiscono soprattutto ai Samsung Galaxy. I nomi delle voci possono cambiare con la versione di Android o One UI. Il funzionamento della versione 0.2 è stato confermato dall’utente su Samsung A55 con One UI 9; non è una garanzia per ogni modello o versione di ChatGPT.
 
@@ -70,7 +72,7 @@ Questa funzione è distinta sia dal permesso “app sconosciute” sia da Google
 
 Se compare **“Analisi dell’app consigliata”**, premi **Analizza l’app**, attendi l’esito e procedi con **Installa/Aggiorna** soltanto se consentito. È una richiesta di controllo di un APK sconosciuto a Google, distinta dal blocco riportato sotto: per questo avviso non serve disattivare Play Protect. Se la scansione segnala un problema, conserva il messaggio e chiedi assistenza. [Spiegazione ufficiale Google](https://developers.google.com/android/play-protect/warning-dev-guidance#app_scan_recommended).
 
-Dopo l’aggiornamento puoi verificare la versione in **Impostazioni → Applicazioni → My vocal voice → Informazioni app**: la versione di questa guida è **0.7-local**. La posizione della versione può variare in base al telefono.
+Dopo l’aggiornamento puoi verificare la versione in **Impostazioni → Applicazioni → My vocal voice → Informazioni app**: la versione di questa guida è **0.8-local**. La posizione della versione può variare in base al telefono.
 
 Un blocco relativo ai permessi sensibili può riguardare app esterne che richiedono Accessibilità; da solo non certifica la sicurezza del file.
 

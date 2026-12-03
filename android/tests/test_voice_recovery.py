@@ -36,4 +36,10 @@ probe('start',('--ei','progress','50','--ez','audio','true'));wait(lambda s:s.ge
 probe('mic');time.sleep(.7);s=probe();assert s.get('closes')=='0' and s.get('starts')=='0'
 probe('finishAudio');s=wait(lambda s:s.get('ready')=='true');assert s.get('closes')=='1'
 print('PASS: queued emergency waits for media to stop before closing/reopening')
+probe('start',('--ez','compact','true','--ei','progress','-1'))
+s=wait(lambda s:s.get('ready')=='true');assert s.get('closes')=='0' and s.get('status')=='Hearing you.'
+print('PASS: new header voice + compact composer + bottom navigation starts real recognition callbacks')
+probe('start',('--ez','compact','true'))
+s=wait(lambda s:s.get('ready')=='true');assert s.get('closes')=='1'
+print('PASS: new composer resumes listening after closing a completed audio bar')
 probe('end')

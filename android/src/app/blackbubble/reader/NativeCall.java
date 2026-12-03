@@ -588,7 +588,7 @@ final class NativeCall {
             if(!BOX.equals(e.getMessage()))throw e;
             incomplete(BOX);return;
         }
-        playerSnapshot="composer="+s.hasComposer()+" bar="+(s.bar!=null)+" incomplete="+s.incompletePlayer
+        playerSnapshot="composer="+s.hasComposer()+" layout="+s.composerMode+" idle="+s.finishedGenerating()+" send="+(s.send!=null)+" streaming="+s.streaming()+" bar="+(s.bar!=null)+" incomplete="+s.incompletePlayer
             +" play="+s.playControl+" pause="+s.pausedControl+" percent="+s.percent+" source="+s.progressSource+" transport="+s.transportLabel;
         if(step!=Step.OPEN && !s.hasComposer()){
             if(step!=Step.NAVIGATE)beginNavigation();return;

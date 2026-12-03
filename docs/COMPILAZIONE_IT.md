@@ -19,7 +19,7 @@ python android/build_local.py
 Il comando rigenera le traduzioni da android/translations.json, compila Java e risorse, produce DEX e firma l’APK. Il risultato è:
 
 ```text
-android/local-build/My-vocal-voice-0.7.apk
+android/local-build/My-vocal-voice-0.8.apk
 ```
 
 Alla prima esecuzione viene generata una chiave di sviluppo locale in android/local-build/same-room-local.p12. Il build script usa una password di sviluppo pubblica; questa impostazione non è una configurazione di firma per una distribuzione commerciale. Conserva la chiave localmente se vuoi aggiornare le tue build, e non caricarla nella repository. La chiave privata della copia personale originale non è distribuita.
@@ -34,4 +34,4 @@ python android/tests/check_translations.py
 
 Gli altri test sono descritti in android/tests/README.md. Le fixture sono app di prova, non l’app finale. I test simulati non sostituiscono una conversazione reale con ChatGPT sul telefono.
 
-Il codice Java dell’app e il catalogo delle traduzioni corrispondono alla versione 0.7. Nella copia pubblica l’avatar dell’icona è stato sostituito da un vettore neutro, i test usano ANDROID_HOME invece di percorsi personali e il modulo build non include il vecchio sistema di firma del progetto originale. La copia locale e l’APK personale funzionante non sono stati modificati.
+Il codice Java dell’app e il catalogo delle traduzioni corrispondono alla versione 0.8. Nella copia pubblica l’avatar dell’icona è stato sostituito da un vettore neutro, i test usano ANDROID_HOME invece di percorsi personali e il modulo build non include il vecchio sistema di firma del progetto originale. La copia locale e l’APK personale funzionante non sono stati modificati.

@@ -73,6 +73,8 @@ final class NativeScreen {
     Node list,box,composer,send,voice,bar,close,playbackButton;
     boolean incompletePlayer,pausedControl,playControl,generating,playerComplete;
     String transportLabel="none";
+    String composerMode="none";
+    private boolean composerIdle;
     String progressSource="none";
     private boolean ambiguousComposer;
     int percent=-1;
@@ -309,9 +311,26 @@ final class NativeScreen {
         return list;
     }
     boolean unidentifiedRead,visibleRead;
+    private String compactAnchor(Node group){
+        if(list==null || ambiguousList)return null;
+        int matches=0;
+        for(Node n:nodes){
+            AccessibilityNodeInfo.CollectionInfo info=n.info.getCollectionInfo();
+            if(info!=null && info.getRowCount()==1 && info.getColumnCount()==3 && n.info.isVisibleToUser()
+                    && !n.inside(list) && !n.restricted && (n.parent==null || !n.parent.collection))matches++;
+        }
+        if(matches==1)return "compact-navigation";
+        if(matches>1)return null;
+        int headerVoices=0;
+        for(Node n:controls)if(!n.collection && !n.inside(group) && n.role() && n.actionable() && VOICE.equals(n.name()))headerVoices++;
+        return headerVoices==1?"compact-header":null;
+    }
+    private static boolean stopLabel(String name){
+        return "Stop".equals(name) || "Stop generating".equals(name) || "Stop streaming".equals(name) || "Stop response".equals(name);
+    }
     private void findComposer(){
         if(box==null || ambiguousComposer)return;
-        // Find the smallest group containing the editor followed by Attachment and Dictation.
+        // Keep the legacy composer path; compact composers need a separate navigation landmark.
         // Crossing into a collection, or passing unrelated controls before the editor, ends the search.
         for(Node g=box.parent;g!=null;g=g.parent){
             ArrayList<Node> order=new ArrayList<>();
@@ -319,6 +338,18 @@ final class NativeScreen {
             if(order.isEmpty() || order.get(0)!=box || (list!=null && list.inside(g)))break;
             if(order.size()<3)continue;
             if(!"Attachment".equals(order.get(1).name()))break;
+            String compact=order.size()==3?compactAnchor(g):null;
+            if(compact!=null){
+                Node slot=order.get(2);String name=slot.name();
+                if(slot.role() && !slot.collection && !slot.inside(order.get(1)) && !g.restricted
+                        && ("Dictation".equals(name) || SEND.equals(name) || stopLabel(name))){
+                    composer=g;composerMode=compact;
+                    composerIdle="Dictation".equals(name) && slot.actionable();
+                    if(SEND.equals(name)){send=slot;occupied=true;}
+                    generating=stopLabel(name) && slot.actionable();
+                    return;
+                }
+            }
             int dictate=-1;
             for(int i=1;i<order.size();i++){
                 Node n=order.get(i);
@@ -329,7 +360,7 @@ final class NativeScreen {
             }
             if(dictate<0)continue;
             require(!g.restricted,NativeCall.BOX);
-            composer=g;
+            composer=g;composerMode="legacy";
             // If the box and Dictation meet before the trailing slot does, the tree
             // cannot prove that slot belongs to this composer.
             int sends=0;
@@ -337,7 +368,7 @@ final class NativeScreen {
             if(dictate+2==order.size()){
                 Node last=order.get(dictate+1);
                 if(sends==1 && SEND.equals(last.name()))send=last;
-                if(sends==0 && VOICE.equals(last.name()))voice=last;
+                if(sends==0 && VOICE.equals(last.name())){voice=last;composerIdle=last.actionable();}
                 generating=last.actionable() && ("Stop".equals(last.name()) || "Stop generating".equals(last.name())
                     || "Stop streaming".equals(last.name()) || "Stop response".equals(last.name()));
             }
@@ -462,7 +493,7 @@ final class NativeScreen {
     }
     boolean hasComposer(){return composer!=null && !ambiguousComposer;}
     boolean writable(){return hasComposer() && !occupied && empty();}
-    boolean finishedGenerating(){return voice!=null && voice.actionable() && empty() && bar==null;}
+    boolean finishedGenerating(){return composerIdle && empty() && bar==null && !streaming();}
     boolean matches(byte[] draft){
         CharSequence text=box.info.getText();
         return draft!=null && text!=null && !box.info.isShowingHintText() && MessageDigest.isEqual(draft,fingerprint(text));

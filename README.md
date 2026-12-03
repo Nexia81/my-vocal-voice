@@ -1,4 +1,4 @@
-# My vocal voice — Android 0.7
+# My vocal voice — Android 0.8
 
 Conversazione a mani libere nella app ufficiale ChatGPT, usando il suo comando **Leggi ad alta voce**. Variante Android derivata da [Black Bubble di Sin & Sarah](https://github.com/sinxsarah/black-bubble), con licenza MIT.
 
@@ -6,7 +6,9 @@ Questa repository contiene **sorgenti, test e istruzioni**. Non contiene foto pe
 
 ## Stato della versione
 
-La 0.7 è stata segnalata funzionante per più messaggi consecutivi su Samsung A55 con One UI 9. È la versione di riferimento da preservare. È annotata una lieve attesa nel riconoscimento della fine del parlato, da valutare in futuro. Non è una garanzia per tutti i dispositivi o versioni di ChatGPT.
+La 0.8 ripristina la compatibilità con la nuova interfaccia Android di ChatGPT osservata il 3 dicembre 2026: campo compatto, modalità vocale nell’intestazione e navigazione inferiore. Mantiene il riconoscimento della struttura precedente. Dopo l’aggiornamento l’utente ha confermato che funziona nuovamente sul Samsung A55 con One UI 9. La conferma non è una garanzia per ogni dispositivo o futuro aggiornamento di ChatGPT.
+
+Grafica, personalizzazioni e tempi della dettatura sono invariati. Resta rimandata una lieve attesa nel riconoscimento della fine del parlato. [Modifiche e verifiche della 0.8](docs/VERIFICA_0.8.md).
 
 ## Funzioni
 

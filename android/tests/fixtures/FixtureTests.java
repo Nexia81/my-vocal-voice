@@ -41,8 +41,12 @@ public final class FixtureTests extends Instrumentation {
     }
     @Override public void onCreate(Bundle args){super.onCreate(args);start();}
     NativeScreen screen(String format,int percent,boolean pause,boolean composer) throws Exception {
-        runOnMainSync(()->activity.screen(format,percent,pause,composer));waitForIdleSync();
+        runOnMainSync(()->activity.screen(format,percent,pause,composer));return snapshot();
+    }
+    NativeScreen snapshot() throws Exception {
+        waitForIdleSync();
         getUiAutomation().waitForIdle(150,3000);
+        getUiAutomation().clearCache();
         AccessibilityNodeInfo root=getUiAutomation().getRootInActiveWindow();
         if(root==null || !Target.APP.contentEquals(root.getPackageName()))throw new AssertionError("Fixture not focused");
         return new NativeScreen(root,root.getWindowId());
@@ -57,6 +61,36 @@ public final class FixtureTests extends Instrumentation {
                 check(s.newest(new HashSet<>(),false)!=null,format+" Read aloud");
                 check(s.isReply(s.lastRow()),format+" classified reply");
             }
+            NativeScreen compact=screen("compactIdle",-1,false,true);
+            check(compact.hasComposer(),"new UI composer present");
+            check(compact.voice==null,"voice is outside the compact composer");
+            check(compact.finishedGenerating(),"new UI with header voice and compact composer must be ready");
+            check("compact-navigation".equals(compact.composerMode),"new UI uses the navigation anchor");
+            check(compact.newest(new HashSet<>(),false)!=null,"Read aloud still found with bottom navigation");
+            check(compact.rows()==1,"three-column navigation is not the conversation collection");
+            String listing=ScreenDescription.read(getUiAutomation().getRootInActiveWindow(),compact.window,getTargetContext().getResources(),()->true);
+            check(listing.contains("control=Dictation"),"diagnostic names survive the bottom navigation collection");
+            check(!listing.contains("fixture response"),"diagnostic does not include response text");
+            check(!listing.contains("control=Assistant"),"diagnostic excludes navigation values");
+            check(compact.put("fixture draft"),"new UI accepts dictated text");
+            NativeScreen edited=snapshot();
+            check(edited.send!=null && edited.send.actionable(),"Send replaces Dictation without losing composer");
+            check(edited.matches(NativeScreen.fingerprint("fixture draft")),"dictated draft remains verified");
+            int clicked=activity.navigationClicks;
+            check(edited.send.info.performAction(AccessibilityNodeInfo.ACTION_CLICK),"new UI Send action accepted");
+            NativeScreen sent=snapshot();
+            check(activity.navigationClicks==clicked+1 && sent.finishedGenerating(),"send restores idle compact composer");
+            NativeScreen typed=screen("compactSend",-1,false,true);
+            check(typed.hasComposer() && typed.send!=null && !typed.writable(),"typed new UI has Send and cannot overwrite draft");
+            NativeScreen stopped=screen("compactStop",-1,false,true);
+            check(stopped.hasComposer() && stopped.streaming() && !stopped.finishedGenerating(),"new UI streaming Stop blocks listening/reading");
+            NativeScreen externalStop=screen("compactExternalStop",-1,false,true);
+            check(externalStop.streaming() && !externalStop.finishedGenerating(),"header Stop blocks compact idle composer");
+            NativeScreen header=screen("compactHeader",-1,false,true);
+            check(header.finishedGenerating() && "compact-header".equals(header.composerMode),"header voice anchors compact composer when nav is absent");
+            check(!screen("compactUnknown",-1,false,true).hasComposer(),"unknown compact action is not guessed");
+            check(!screen("compactUnanchored",-1,false,true).finishedGenerating(),"unanchored compact group is not ready");
+            check(!screen("compactIdle",-1,false,false).hasComposer(),"navigation without editor does not become a conversation");
             NativeScreen end=screen("text",100,false,true);
             check(end.bar!=null && end.close!=null,"finished player present");
             check(end.percent==100000 && end.playControl,"finished range + Play");

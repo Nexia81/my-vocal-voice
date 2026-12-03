@@ -136,7 +136,7 @@ final class ScreenDescription {
     }
     static String read(AccessibilityNodeInfo root,int window,Resources target,Foreground foreground) {
         ArrayDeque<Frame> stack = new ArrayDeque<>();
-        int count = 0, collections = 0, editors = 0;
+        int count = 0, collections = 0, navigationCollections = 0, editors = 0;
         boolean conversationShape = true;
         ArrayList<Row> rows = new ArrayList<>();
         int deepest = 0;
@@ -167,8 +167,10 @@ final class ScreenDescription {
                 boolean control = n.isClickable() || n.isEditable();
                 // Eligible exterior descendants can provide the nearest button label.
                 if (!frame.inCollection && n.getCollectionInfo()!=null) {
-                    collections++;
-                    conversationShape &= n.getCollectionInfo().getColumnCount()==1;
+                    AccessibilityNodeInfo.CollectionInfo outer=n.getCollectionInfo();
+                    if(outer.getColumnCount()==1)collections++;
+                    else if(outer.getRowCount()==1 && outer.getColumnCount()==3)navigationCollections++;
+                    else conversationShape=false;
                 }
                 if (n.getCollectionInfo()!=null) frame.inCollection = true;
                 if (frame.inCollection || n.isEditable()) frame.omitValues = true;
@@ -210,7 +212,7 @@ final class ScreenDescription {
             }
         }
         if (!foreground.stillHere()) throw new IllegalStateException();
-        if (collections==1 && editors==1 && conversationShape) {
+        if (collections==1 && navigationCollections<=1 && editors==1 && conversationShape) {
             for (Row row:rows) {
                 if (row.stopLabelNode==null || !row.stopOwner.button) continue;
                 if (SystemClock.elapsedRealtime()>expires) throw new IllegalStateException();

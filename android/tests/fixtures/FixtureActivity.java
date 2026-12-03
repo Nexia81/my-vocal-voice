@@ -24,6 +24,9 @@ public final class FixtureActivity extends Activity {
     LinearLayout vertical(){LinearLayout v=new LinearLayout(this);v.setOrientation(1);return v;}
     void screen(String format,int percent,boolean pause,boolean composer){
         root=vertical();setContentView(root);replayTransport=format.equals("replayPlayer");unknownTransport=format.equals("namedUnknown");
+        boolean compact=format.startsWith("compact");
+        if(compact && !format.equals("compactUnanchored"))button(root,"Start a voice conversation");
+        if(format.equals("compactExternalStop"))button(root,"Stop generating");
         button(root,"Show overlay").setOnClickListener(v->{if(Reader.current!=null)Reader.current.arm(true);});
         if(percent>=0 || format.equals("unknownPlayer"))player(percent,pause);
         if(format.equals("twoPlayers")){player(100,false);player(50,false);}
@@ -56,7 +59,30 @@ public final class FixtureActivity extends Activity {
         if(composer){
             LinearLayout box=vertical();root.addView(box);
             EditText input=new EditText(this);input.setHint("Message");box.addView(input);
-            button(box,"Attachment");button(box,"Dictation");button(box,"Start a voice conversation");
+            button(box,"Attachment");
+            if(format.equals("compactSend")){input.setText("fixture draft");button(box,"Send Message");}
+            else if(format.equals("compactStop"))button(box,"Stop generating");
+            else if(format.equals("compactUnknown"))button(box,"Unrecognized action");
+            else {
+                Button action=button(box,"Dictation");if(!compact)button(box,"Start a voice conversation");
+                if(format.equals("compactIdle")){
+                    input.addTextChangedListener(new android.text.TextWatcher(){
+                        public void beforeTextChanged(CharSequence text,int start,int count,int after){}
+                        public void onTextChanged(CharSequence text,int start,int before,int count){String name=text.length()==0?"Dictation":"Send Message";action.setContentDescription(name);action.setText(name);}
+                        public void afterTextChanged(android.text.Editable text){}
+                    });
+                    action.setOnClickListener(v->{navigationClicks++;input.setText("");});
+                }
+            }
+        }
+        if(compact && !format.equals("compactHeader") && !format.equals("compactUnanchored")){
+            LinearLayout navigation=new LinearLayout(this){
+                @Override public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info){
+                    super.onInitializeAccessibilityNodeInfo(info);info.setCollectionInfo(AccessibilityNodeInfo.CollectionInfo.obtain(1,3,false));
+                }
+            };
+            navigation.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);root.addView(navigation);
+            for(String label:new String[]{"Home","Assistant","More"})button(navigation,label);
         }
     }
     void player(int percent,boolean pause){
