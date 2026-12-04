@@ -18,6 +18,7 @@ public final class VoiceProbe extends BroadcastReceiver {
             if("start".equals(action)){
                 if(r.active())r.end(Reader.ENDED);
                 FixtureRecognitionService.silenceCycles=intent.getBooleanExtra("silenceCycles",false);
+                FixtureRecognitionService.emptyActivityCycles=intent.getBooleanExtra("emptyActivityCycles",false);
                 a.configure(intent.getIntExtra("progress",100),intent.getBooleanExtra("audio",false),intent.getBooleanExtra("stall",false),intent.getBooleanExtra("compact",false));
                 r.prefs().edit().putBoolean("accessNoteUnderstood",true).apply();
                 // Stabilize the emulator's window subscription before the simulated system tap.
@@ -28,6 +29,7 @@ public final class VoiceProbe extends BroadcastReceiver {
                     try{method.invoke(r);}catch(ReflectiveOperationException failure){r.end("Fixture start failed");}
                 },300);
             }
+            if("pause".equals(action))r.prefs().edit().putInt("pauseSeconds",intent.getIntExtra("seconds",5)).apply();
             if("speech".equals(action)){
                 String event=intent.getStringExtra("event");
                 android.speech.RecognitionService.Callback callback=FixtureRecognitionService.current;
@@ -46,12 +48,21 @@ public final class VoiceProbe extends BroadcastReceiver {
             if("mic".equals(action)){
                 View mic=find(overlay,I18n.text(c,"Ripristina ascolto"));if(mic==null)throw new IllegalStateException("No recovery control");mic.performClick();
             }
+            if("gear".equals(action)){
+                View gear=find(overlay,I18n.text(c,"Impostazioni"));if(gear==null)throw new IllegalStateException("No settings control");gear.performClick();
+            }
+            android.app.AlertDialog settings=(android.app.AlertDialog)field(r,"callSettings");
             Object call=field(r,"nativeCall");
             StringBuilder xml=new StringBuilder("<voice active=\"").append(r.active()).append("\" step=\"").append(call==null?"NONE":field(call,"step"))
                 .append("\" starts=\"").append(VoiceFixtureActivity.starts).append("\" callbacks=\"").append(VoiceFixtureActivity.readyCallbacks)
                 .append("\" closes=\"").append(VoiceFixtureActivity.closes).append("\" ready=\"").append(r.speech!=null && r.speech.readyForInput())
+                .append("\" pauseSeconds=\"").append(Home.pauseSeconds(r.prefs())).append("\" settingsVisible=\"").append(settings!=null && settings.isShowing())
+                .append("\" traceFinal=\"").append(Reader.verifiedListing!=null && Reader.verifiedListing.contains("event=finalResult"))
+                .append("\" traceDraft=\"").append(Reader.verifiedListing!=null && Reader.verifiedListing.contains("event=autoDraft"))
+                .append("\" traceLeakedWords=\"").append(Reader.verifiedListing!=null && Reader.verifiedListing.contains("fixture dictated segment"))
                 .append("\" status=\"").append(android.text.TextUtils.htmlEncode(Reader.last)).append("\">");
-            if(overlay!=null)FixtureProbe.append(xml,overlay);xml.append("</voice>");
+            if(overlay!=null)FixtureProbe.append(xml,overlay);
+            xml.append("<settings>");if(settings!=null && settings.isShowing())FixtureProbe.append(xml,settings.getWindow().getDecorView());xml.append("</settings></voice>");
             setResultData(android.util.Base64.encodeToString(xml.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8),android.util.Base64.NO_WRAP));
         }catch(Exception e){setResultData("error:"+e);}
     }

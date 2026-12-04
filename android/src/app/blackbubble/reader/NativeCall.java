@@ -46,7 +46,7 @@ final class NativeCall {
     private int sampledHeight,sampledWidth,rowProof,candidateProof,readProof;
     private static final int NO_PROOF=0, INDEX=1, RANGE=2, WHOLE=3, CHAIN=4, STREAM_CHAIN=5, MOUNTED_TURN=7, END_PAIR=8, WITNESSED_TURN=9;
     String replyEvidence(){
-        String playback="Dictation: confirmedChars="+confirmed.length()+" provisionalChars="+provisional.length()+" awaitingResult="+awaitingResult+" sendInMs="+(sendAfter==0?-1:Math.max(0,sendAfter-now()))+"\nPlayback: audioActive="+audioClock.active+" audioSeen="+audioClock.seen+" step="+step+" progressSource="+progressSource+" playControl="+lastTransportPlay+" pauseControl="+lastTransportPause+" userPaused="+userPaused+" resumeGate="+resumeGate+" last="+playbackEvent+" turn="+playbackTurn+" positionThousandthsPercent="+playbackPosition+
+        String playback="Dictation: confirmedChars="+confirmed.length()+" provisionalChars="+provisional.length()+" awaitingResult="+awaitingResult+" pauseSeconds="+pauseSeconds()+" timingBasis=recognizerResult voiceSilence=unverified sendInMs="+(sendAfter==0?-1:Math.max(0,sendAfter-now()))+"\nPlayback: audioActive="+audioClock.active+" audioSeen="+audioClock.seen+" step="+step+" progressSource="+progressSource+" playControl="+lastTransportPlay+" pauseControl="+lastTransportPause+" userPaused="+userPaused+" resumeGate="+resumeGate+" last="+playbackEvent+" turn="+playbackTurn+" positionThousandthsPercent="+playbackPosition+
                 " elapsedMs="+playbackElapsed+" lastUnconfirmedExit="+lastEarlyExit+" exitTurn="+earlyTurn+
                 " exitPositionThousandthsPercent="+earlyPosition+" exitElapsedMs="+earlyElapsed+" disappearances="+disappearanceCount+" sub100Closes="+lowCloseCount+" lastSub100CloseTurn="+lowCloseTurn+
                 " lastSub100ClosePosition="+lowClosePosition+" lastSub100CloseMs="+lowCloseElapsed+" unreadRun="+unreadRun+"\nPlayer snapshot: "+playerSnapshot+"\n";
@@ -78,13 +78,13 @@ final class NativeCall {
     enum Step {OPEN, SETUP, LISTEN, RETRY, DRAFT, REPLY, HANDOFF, RESUME, BOX_WAIT, PLAYER, CLOSE, AUDIO, NAVIGATE}
     private final Reader reader;
     private Step step=Step.OPEN;
-    private final int pauseSeconds;
+    private int pauseSeconds(){return Home.pauseSeconds(reader.prefs());}
     private final StringBuilder confirmed=new StringBuilder();
     private String provisional="";
     private boolean speechPrepared,awaitingResult;
     private long lastSpeechActivity;
     private String progressSource="none",resumeGate="none";
-    private long lastEnd,sendAfter,retryAt,until,stableSince,lastMove,unverifiedSince;
+    private long lastEnd,sendAnchor,sendAfter,retryAt,until,stableSince,lastMove,unverifiedSince;
     private final HashSet<AccessibilityNodeInfo> prior=new HashSet<>();
     private final HashSet<AccessibilityNodeInfo> mountedBefore=new HashSet<>();
     private AccessibilityNodeInfo candidate,candidateRow;
@@ -105,7 +105,7 @@ final class NativeCall {
     private String sendPositionGate="notStarted";
     NativeCall(Reader reader,boolean fromHome){
         this.reader=reader;this.fromHome=fromHome;
-        resumeRequested=true;pauseSeconds=Home.pauseSeconds(reader.prefs());until=now()+(fromHome?ARRIVAL_LIMIT:12_000);
+        resumeRequested=true;until=now()+(fromHome?ARRIVAL_LIMIT:12_000);
     }
     private long now(){return SystemClock.elapsedRealtime();}
     String failure(){
@@ -154,7 +154,7 @@ final class NativeCall {
     }
     private void clearWords(){
         for(int i=0;i<confirmed.length();i++)confirmed.setCharAt(i,(char)0);
-        confirmed.setLength(0);provisional="";lastEnd=sendAfter=lastSpeechActivity=0;awaitingResult=false;
+        confirmed.setLength(0);provisional="";lastEnd=sendAnchor=sendAfter=lastSpeechActivity=0;awaitingResult=false;
     }
     void began(){if(listening()){awaitingResult=true;lastEnd=0;lastSpeechActivity=now();}}
     void partial(String words){if(listening() && !words.isEmpty()){awaitingResult=true;provisional=words;lastSpeechActivity=now();}}
@@ -166,14 +166,22 @@ final class NativeCall {
             step=Step.RESUME;manualResumeRequired=true;
             reader.showRecovery("Dettatura interrotta. Il testo è recuperabile dalle impostazioni.");return;
         }
-        if(confirmed.length()>0 && awaitingResult)sendAfter=SpeechDeadline.afterFinal(now(),lastEnd,lastSpeechActivity,pauseSeconds);
+        // An unsuccessful segment adds no recognized words. Do not keep moving the
+        // existing message deadline on begin/end/NO_MATCH loops. New speech still
+        // blocks collection until its result, and nonempty partials recover above.
+        if(reader.speech!=null)reader.speech.traceDecision("emptyRecognitionRetry",confirmed.length(),awaitingResult,sendAfter);
         awaitingResult=false;lastEnd=0;step=Step.RETRY;retryAt=now()+450;
+    }
+    private void setSendDeadline(){
+        // Preserve the existing result-based policy while collecting evidence.
+        sendAnchor=SpeechDeadline.afterFinal(now(),lastEnd,lastSpeechActivity,0);
+        sendAfter=sendAnchor+pauseSeconds()*1000L;
     }
     void heard(String words){
         if(!listening())return;
         if(confirmed.length()>0)confirmed.append(' ');
         confirmed.append(words);provisional="";
-        sendAfter=SpeechDeadline.afterFinal(now(),lastEnd,lastSpeechActivity,pauseSeconds);
+        setSendDeadline();
         awaitingResult=false;lastEnd=0;
         step=Step.RETRY;retryAt=now();
     }
@@ -215,7 +223,9 @@ final class NativeCall {
         if(listening())reader.speech.checkSession();
         if(!reader.active())return;
         NativeScreen.require(s.writable(),BOX);
+        if(sendAnchor>0)sendAfter=sendAnchor+pauseSeconds()*1000L;
         if(SpeechDeadline.sendAllowed(confirmed.length()>0,awaitingResult,reader.speech.readyForInput(),now(),sendAfter)){
+            reader.speech.traceDecision("autoDraft",confirmed.length(),awaitingResult,sendAfter);
             reader.speech.releaseMic();
             String words=confirmed.toString();draftWords=words;clearWords();
             enter(Step.DRAFT,6000,"Waiting for Send");
@@ -260,7 +270,8 @@ final class NativeCall {
         audioClock.reset();completedPlayback=false;missingPlayerSince=0;
         idleSince=0;checkedReply=false;scrolls=0;searchAfter=0;sawGeneration=false;scrollRejected=false;dictated=null;
         enter(Step.REPLY,REPLY_LIMIT,"Waiting for the finished reply");
-        press(fresh.send,SEND);draftWords=null;sentPreviously=true;reader.nextTurn();
+        reader.speech.traceDecision("sendAction",draftWords==null?0:draftWords.length(),awaitingResult,sendAfter);
+        press(fresh.send,SEND);reader.speech.traceDecision("sendSucceeded",0,false,0);draftWords=null;sentPreviously=true;reader.nextTurn();
         if(needsBoundarySample())reader.startBoundarySamples();
     }
     private boolean positionBeforeSend(NativeScreen screen){

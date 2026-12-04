@@ -321,29 +321,37 @@ public final class Home extends Activity {
     }
     private void pauseSettings(){
         SettingsPanel menu=new SettingsPanel(this);menu.note("Send after this much quiet");pauseControl(menu.body);
-        menu.note("L’invio attende la pausa scelta e il microfono pronto. Se riprendi a parlare, il messaggio resta in attesa.");
+        menu.note("Scegli da 2 a 15 secondi, un secondo alla volta. Il valore viene salvato sul telefono. Le scelte già salvate restano invariate; per le nuove installazioni il valore iniziale è 5 secondi.");
+        menu.note("Puoi provare 5–10 secondi. Attualmente l’attesa parte dal risultato del riconoscitore: non è ancora una misura verificata del silenzio reale.");
         android.app.AlertDialog dialog=new android.app.AlertDialog.Builder(this).setTitle(tr("Pausa prima dell’invio")).setView(menu.scroll()).setPositiveButton(tr("Fatto"),null).create();
         dialog.show();menu.style(dialog);
     }
     static int pauseSeconds(SharedPreferences prefs){
-        int seconds=prefs.getInt("pauseSeconds",2);
-        return seconds==3 || seconds==5?seconds:2;
+        try{return SendPause.valid(prefs.getInt("pauseSeconds",SendPause.INITIAL));}
+        catch(ClassCastException invalid){return SendPause.INITIAL;}
     }
     private void pauseControl(LinearLayout options){
         SharedPreferences prefs=getSharedPreferences("controls",MODE_PRIVATE);
-        int selected=pauseSeconds(prefs);
-        RadioGroup choices=new RadioGroup(this);
-        choices.setOrientation(LinearLayout.HORIZONTAL);
-        for(int seconds:new int[]{2,3,5}){
-            RadioButton choice=new RadioButton(this);
-            choice.setText(seconds+" sec");choice.setTextColor(0xffece9e3);
-            choice.setButtonTintList(android.content.res.ColorStateList.valueOf(Appearance.accent(this)));
-            choice.setMinHeight(dp(48));
-            choices.addView(choice);
-            choice.setChecked(seconds==selected);
-            choice.setOnClickListener(v->prefs.edit().putInt("pauseSeconds",seconds).apply());
-        }
-        options.addView(choices);
+        TextView value=new TextView(this);value.setTextSize(24);value.setTextColor(Appearance.accent(this));
+        value.setGravity(android.view.Gravity.CENTER);options.addView(value);
+        SeekBar choices=new SeekBar(this);choices.setMin(SendPause.MIN);choices.setMax(SendPause.MAX);
+        choices.setKeyProgressIncrement(1);choices.setProgress(pauseSeconds(prefs));
+        choices.setProgressTintList(android.content.res.ColorStateList.valueOf(Appearance.accent(this)));
+        choices.setThumbTintList(android.content.res.ColorStateList.valueOf(Appearance.accent(this)));
+        choices.setContentDescription(tr("Pausa prima dell’invio"));choices.setMinHeight(dp(48));
+        java.util.function.IntConsumer display=seconds->{
+            String text=String.format(Locale.getDefault(),tr("%1$d secondi"),seconds);
+            value.setText(text);choices.setStateDescription(text);
+        };
+        display.accept(choices.getProgress());
+        choices.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
+            public void onProgressChanged(SeekBar bar,int seconds,boolean fromUser){
+                display.accept(seconds);if(fromUser)prefs.edit().putInt("pauseSeconds",seconds).apply();
+            }
+            public void onStartTrackingTouch(SeekBar bar){}
+            public void onStopTrackingTouch(SeekBar bar){}
+        });
+        options.addView(choices,new LinearLayout.LayoutParams(-1,dp(56)));
     }
     @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] grants){
         super.onRequestPermissionsResult(request,permissions,grants);

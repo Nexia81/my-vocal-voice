@@ -892,5 +892,23 @@
     "en": "Sending waits for the selected pause and a ready microphone. If you resume speaking, the message waits.",
     "fr": "L’envoi attend la pause choisie et un microphone prêt. Si vous reprenez la parole, le message attend.",
     "es": "El envío espera la pausa elegida y el micrófono listo. Si vuelves a hablar, el mensaje espera."
+  },
+  "%1$d secondi": {
+    "it": "%1$d secondi",
+    "en": "%1$d seconds",
+    "fr": "%1$d secondes",
+    "es": "%1$d segundos"
+  },
+  "Scegli da 2 a 15 secondi, un secondo alla volta. Il valore viene salvato sul telefono. Le scelte già salvate restano invariate; per le nuove installazioni il valore iniziale è 5 secondi.": {
+    "it": "Scegli da 2 a 15 secondi, un secondo alla volta. Il valore viene salvato sul telefono. Le scelte già salvate restano invariate; per le nuove installazioni il valore iniziale è 5 secondi.",
+    "en": "Choose from 2 to 15 seconds in one-second steps. The value is saved on your phone. Existing choices are preserved; new installations start at 5 seconds.",
+    "fr": "Choisissez de 2 à 15 secondes, par pas d’une seconde. La valeur est enregistrée sur le téléphone. Les choix existants sont conservés ; les nouvelles installations commencent à 5 secondes.",
+    "es": "Elige de 2 a 15 segundos, en pasos de un segundo. El valor se guarda en el teléfono. Se conservan las preferencias existentes; las nuevas instalaciones empiezan en 5 segundos."
+  },
+  "Puoi provare 5–10 secondi. Attualmente l’attesa parte dal risultato del riconoscitore: non è ancora una misura verificata del silenzio reale.": {
+    "it": "Puoi provare 5–10 secondi. Attualmente l’attesa parte dal risultato del riconoscitore: non è ancora una misura verificata del silenzio reale.",
+    "en": "You can try 5–10 seconds. Currently the wait starts from the recognition result: it is not yet a verified measure of real silence.",
+    "fr": "Vous pouvez essayer 5 à 10 secondes. Le délai commence actuellement au résultat de reconnaissance : ce n’est pas encore une mesure vérifiée du silence réel.",
+    "es": "Puedes probar entre 5 y 10 segundos. Actualmente la espera empieza al recibir el resultado del reconocimiento: todavía no mide el silencio real de forma verificada."
   }
 }

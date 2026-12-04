@@ -355,18 +355,21 @@ public final class Reader extends AccessibilityService {
     private void overlaySettings(){
         if(!active() || callSettings!=null)return;
         SettingsPanel menu=new SettingsPanel(this);
+        final android.app.AlertDialog dialog=new android.app.AlertDialog.Builder(this).setTitle(I18n.text(this,"Impostazioni"))
+            .setView(menu.scroll()).setNegativeButton(I18n.text(this,"Chiudi"),null).create();
         menu.heading("Finestra");
-        menu.row(fullSize()?"Riduci":"Espandi",null,()->{callSettings.dismiss();changeSize();});
+        menu.row(fullSize()?"Riduci":"Espandi",null,()->{dialog.dismiss();changeSize();});
         menu.heading("Conversazione");
-        menu.row("Recupera testo come bozza",null,()->{callSettings.dismiss();restoreWords();});
+        menu.row("Recupera testo come bozza",null,()->{dialog.dismiss();restoreWords();});
         menu.row("Impostazioni complete · termina la chiamata",null,()->{
-            callSettings.dismiss();end(ENDED);
+            dialog.dismiss();end(ENDED);
             startActivity(new Intent(this,Home.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("settings",true));
         });
-        callSettings=new android.app.AlertDialog.Builder(this).setTitle(I18n.text(this,"Impostazioni"))
-            .setView(menu.scroll()).setNegativeButton(I18n.text(this,"Chiudi"),null).create();
-        callSettings.getWindow().setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
-        callSettings.setOnDismissListener(d->callSettings=null);callSettings.show();menu.style(callSettings);
+        dialog.getWindow().setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
+        // Keep ChatGPT's authenticated application window focused while this touch menu is open.
+        dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        dialog.setOnDismissListener(d->{if(callSettings==dialog)callSettings=null;});
+        callSettings=dialog;dialog.show();menu.style(dialog);
     }
     private void changeSize(){
         if(!active() || awaitingChat || (!ordinary() && !manualPrompt))return;

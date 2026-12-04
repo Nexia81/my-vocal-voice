@@ -153,6 +153,9 @@ final class UiStrings {
             case "Finestra": return c.getString(R.string.ui_window_f09b8c);
             case "Collega le cuffie prima di iniziare. Per Bluetooth abilita anche le chiamate nelle impostazioni delle cuffie. La lettura usa l’uscita multimediale scelta in Android.": return c.getString(R.string.ui_connect_your_headphones_before_starting_for_bluetooth_a_c01d01);
             case "L’invio attende la pausa scelta e il microfono pronto. Se riprendi a parlare, il messaggio resta in attesa.": return c.getString(R.string.ui_sending_waits_for_the_selected_pause_and_a_ready_microp_f31a8e);
+            case "%1$d secondi": return c.getString(R.string.ui_1_d_seconds_d1d560);
+            case "Scegli da 2 a 15 secondi, un secondo alla volta. Il valore viene salvato sul telefono. Le scelte già salvate restano invariate; per le nuove installazioni il valore iniziale è 5 secondi.": return c.getString(R.string.ui_choose_from_2_to_15_seconds_in_one_second_steps_the_val_d703be);
+            case "Puoi provare 5–10 secondi. Attualmente l’attesa parte dal risultato del riconoscitore: non è ancora una misura verificata del silenzio reale.": return c.getString(R.string.ui_you_can_try_5_10_seconds_currently_the_wait_starts_from_43d4fc);
             default: return text;
         }
     }

@@ -148,4 +148,7 @@
     <string name="ui_window_f09b8c">Ventana</string>
     <string name="ui_connect_your_headphones_before_starting_for_bluetooth_a_c01d01">Conecta los auriculares antes de empezar. Para Bluetooth, activa también las llamadas en sus ajustes. La lectura usa la salida multimedia elegida en Android.</string>
     <string name="ui_sending_waits_for_the_selected_pause_and_a_ready_microp_f31a8e">El envío espera la pausa elegida y el micrófono listo. Si vuelves a hablar, el mensaje espera.</string>
+    <string name="ui_1_d_seconds_d1d560">%1$d segundos</string>
+    <string name="ui_choose_from_2_to_15_seconds_in_one_second_steps_the_val_d703be">Elige de 2 a 15 segundos, en pasos de un segundo. El valor se guarda en el teléfono. Se conservan las preferencias existentes; las nuevas instalaciones empiezan en 5 segundos.</string>
+    <string name="ui_you_can_try_5_10_seconds_currently_the_wait_starts_from_43d4fc">Puedes probar entre 5 y 10 segundos. Actualmente la espera empieza al recibir el resultado del reconocimiento: todavía no mide el silencio real de forma verificada.</string>
 </resources>

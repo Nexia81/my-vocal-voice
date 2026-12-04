@@ -148,4 +148,7 @@
     <string name="ui_window_f09b8c">Fenêtre</string>
     <string name="ui_connect_your_headphones_before_starting_for_bluetooth_a_c01d01">Connectez le casque avant de commencer. Pour le Bluetooth, activez aussi les appels dans ses réglages. La lecture utilise la sortie multimédia choisie dans Android.</string>
     <string name="ui_sending_waits_for_the_selected_pause_and_a_ready_microp_f31a8e">L’envoi attend la pause choisie et un microphone prêt. Si vous reprenez la parole, le message attend.</string>
+    <string name="ui_1_d_seconds_d1d560">%1$d secondes</string>
+    <string name="ui_choose_from_2_to_15_seconds_in_one_second_steps_the_val_d703be">Choisissez de 2 à 15 secondes, par pas d’une seconde. La valeur est enregistrée sur le téléphone. Les choix existants sont conservés ; les nouvelles installations commencent à 5 secondes.</string>
+    <string name="ui_you_can_try_5_10_seconds_currently_the_wait_starts_from_43d4fc">Vous pouvez essayer 5 à 10 secondes. Le délai commence actuellement au résultat de reconnaissance : ce n’est pas encore une mesure vérifiée du silence réel.</string>
 </resources>

@@ -1,8 +1,8 @@
 # My vocal voice — installazione e primo utilizzo
 
-Guida per un APK compilato dai sorgenti di questa repository. L’APK non è incluso: partire da [Compilazione](COMPILAZIONE_IT.md). Versione di riferimento: **0.10**, aggiornata il **3 dicembre 2026**.
+Guida per un APK compilato dai sorgenti di questa repository. L’APK non è incluso: partire da [Compilazione](COMPILAZIONE_IT.md). Versione di riferimento: **0.12**, aggiornata il **4 dicembre 2026**.
 
-**Stato della 0.7:** l’utente ha confermato il funzionamento per diversi messaggi consecutivi su Samsung A55 / One UI 9. La conferma riguarda la UI precedente di ChatGPT. La 0.8 ha ripristinato il funzionamento con la nuova UI ChatGPT, confermato dall’utente il 3 dicembre. La 0.9 ha introdotto un blocco della dettatura segnalato dall’utente. La 0.10 corregge il requisito di attesa dopo i riavvii del riconoscitore, conservando il menu riordinato. L’utente ha confermato il ripristino del funzionamento sul telefono il 3 dicembre 2026. Il comportamento non è garantito per tutti i modelli di cuffie.
+**Stato della 0.12:** il 4 dicembre 2026 l’utente ha confermato il funzionamento sul Samsung A55 / One UI 9, compresa la pausa selezionata di cinque secondi. Writing Block e almeno un ciclo completo con cuffie Bluetooth sono stati riferiti funzionanti. Non è una garanzia per ogni dispositivo o motore vocale. Vedere [verifiche e limiti](VERIFICA_0.12.md).
 
 ## Se hai già installato l’app
 
@@ -19,6 +19,8 @@ Un aggiornamento con lo stesso pacchetto e la stessa firma conserva normalmente 
 Play Protect o il permesso di installazione possono chiedere un nuovo intervento anche durante un aggiornamento: usa le relative sezioni solo se compare un blocco.
 
 Con la nuova interfaccia ChatGPT, per scegliere un progetto apri **Altro → Progetti**, poi la conversazione. Il pulsante di navigazione di My vocal voice lascia la scelta a te; premi il suo microfono dopo aver aperto la chat. Anche la struttura precedente resta supportata.
+
+Il semplice tocco dell’ingranaggio durante la chiamata apre il menu e **Chiudi** conserva la sessione. La voce esplicita **Impostazioni complete · termina la chiamata** termina prima di aprire le impostazioni principali.
 
 ## Che cosa fa
 
@@ -40,7 +42,7 @@ L’app è indipendente da OpenAI ed è una variante di Black Bubble di Sin & Sa
 - App ufficiale **ChatGPT**, installata e con accesso al proprio account già effettuato.
 - Connessione internet per ChatGPT.
 - Un servizio di riconoscimento vocale che supporti la lingua scelta.
-- Il file **My-vocal-voice-0.10.apk**, compilato localmente o ricevuto da un distributore attendibile.
+- Il file **My-vocal-voice-0.12.apk**, compilato localmente o ricevuto da un distributore attendibile.
 
 Le indicazioni si riferiscono soprattutto ai Samsung Galaxy. I nomi delle voci possono cambiare con la versione di Android o One UI. Il funzionamento della versione 0.2 è stato confermato dall’utente su Samsung A55 con One UI 9; non è una garanzia per ogni modello o versione di ChatGPT.
 
@@ -72,7 +74,7 @@ Questa funzione è distinta sia dal permesso “app sconosciute” sia da Google
 
 Se compare **“Analisi dell’app consigliata”**, premi **Analizza l’app**, attendi l’esito e procedi con **Installa/Aggiorna** soltanto se consentito. È una richiesta di controllo di un APK sconosciuto a Google, distinta dal blocco riportato sotto: per questo avviso non serve disattivare Play Protect. Se la scansione segnala un problema, conserva il messaggio e chiedi assistenza. [Spiegazione ufficiale Google](https://developers.google.com/android/play-protect/warning-dev-guidance#app_scan_recommended).
 
-Dopo l’aggiornamento puoi verificare la versione in **Impostazioni → Applicazioni → My vocal voice → Informazioni app**: la versione di questa guida è **0.10-local**. La posizione della versione può variare in base al telefono.
+Dopo l’aggiornamento puoi verificare la versione in **Impostazioni → Applicazioni → My vocal voice → Informazioni app**: la versione di questa guida è **0.12-local**. La posizione della versione può variare in base al telefono.
 
 Un blocco relativo ai permessi sensibili può riguardare app esterne che richiedono Accessibilità; da solo non certifica la sicurezza del file.
 
@@ -156,7 +158,7 @@ L’utente ha segnalato che questo passaggio ha risolto il problema sul proprio 
 
 L’avvio dalla schermata di My vocal voice resta disponibile su altre configurazioni: premendo Inizia a parlare puoi poi aprire un progetto e scegliere la chat desiderata. La piccola finestra che invita ad aprire ChatGPT è uno stato di attesa: parla soltanto dopo il tono e Ti ascolto.
 
-La pausa predefinita è di **2 secondi**. Dopo ogni segmento della dettatura, l’invio aspetta la pausa selezionata e un microfono pronto. I tentativi silenziosi senza nuove parole non richiedono un’altra intera pausa dopo ogni riavvio. Riprendere a parlare mantiene l’invio in attesa. In **Impostazioni → Conversazione → Pausa prima dell’invio** puoi scegliere una pausa di 2, 3 o 5 secondi.
+Senza una scelta salvata la pausa iniziale è di **5 secondi**; le preferenze esistenti vengono conservate. Dopo ogni segmento della dettatura, l’invio aspetta la pausa selezionata e un microfono pronto. I tentativi che non aggiungono parole non ricominciano l’attesa del messaggio già trascritto. Riprendere a parlare mantiene l’invio in attesa. In **Impostazioni → Conversazione → Pausa prima dell’invio** puoi scegliere una pausa da **2 a 15 secondi**, con incremento di un secondo. Il valore mostrato è salvato sul dispositivo, anche dopo chiusura e riavvio. Dopo questa installazione, per cambiarlo non occorrono altri APK o ricompilazioni.
 
 Durante l’uso tieni ChatGPT in primo piano e lo schermo acceso e sbloccato. Quando compare **Sto parlando**, ascolta la risposta e attendi il ritorno a **Ti ascolto** prima di intervenire.
 
@@ -214,7 +216,7 @@ Le verifiche automatiche del percorso audio usano dispositivi simulati; la confe
 | Accessibilità è disattivata dopo l’aggiornamento | Riapri la voce My vocal voice in Accessibilità e attiva il servizio. |
 | Rimane su “Apri una chat…” | Apri una conversazione, svuota il campo messaggio e chiudi eventuali audio già attivi. |
 | Arriva a “Ti ascolto” ma non trascrive | Controlla permesso del microfono, lingua della dettatura e disponibilità del servizio o pacchetto vocale. |
-| Invia prima che tu abbia finito | Aumenta la pausa di silenzio a 3 o 5 secondi. |
+| Invia prima che tu abbia finito | Modifica la pausa in Impostazioni → Conversazione → Pausa prima dell’invio; puoi provare 5–10 secondi secondo preferenza. Se accade ancora, salva la diagnosi. |
 | Chiede di scegliere una risposta | Termina la chiamata e riprova avviandola dal collegamento laterale di Accessibilità, con la chat già aperta e il campo vuoto. È il passaggio segnalato come risolutivo sul Samsung provato. Se il problema persiste, usa Leggi ad alta voce manualmente e salva la diagnosi. |
 | Il microfono non riparte | Attendi la chiusura del lettore. Puoi premere il pulsante **microfono (Ripristina ascolto)** durante la sessione: la richiesta aspetta che l’audio sia fermo e che il campo messaggio sia vuoto. L’ascolto riparte solo con campo vuoto, risposta completata e nessun audio rilevato. |
 | La risposta tarda a partire | La 0.6 conserva le attese ridotte dell’app; generazione e caricamento dell’audio dipendono anche da ChatGPT e dalla rete. |

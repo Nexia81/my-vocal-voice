@@ -148,4 +148,7 @@
     <string name="ui_window_f09b8c">Window</string>
     <string name="ui_connect_your_headphones_before_starting_for_bluetooth_a_c01d01">Connect your headphones before starting. For Bluetooth, also enable calls in the headset settings. Read Aloud uses the media output selected in Android.</string>
     <string name="ui_sending_waits_for_the_selected_pause_and_a_ready_microp_f31a8e">Sending waits for the selected pause and a ready microphone. If you resume speaking, the message waits.</string>
+    <string name="ui_1_d_seconds_d1d560">%1$d seconds</string>
+    <string name="ui_choose_from_2_to_15_seconds_in_one_second_steps_the_val_d703be">Choose from 2 to 15 seconds in one-second steps. The value is saved on your phone. Existing choices are preserved; new installations start at 5 seconds.</string>
+    <string name="ui_you_can_try_5_10_seconds_currently_the_wait_starts_from_43d4fc">You can try 5–10 seconds. Currently the wait starts from the recognition result: it is not yet a verified measure of real silence.</string>
 </resources>

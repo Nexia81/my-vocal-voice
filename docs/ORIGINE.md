@@ -6,7 +6,7 @@ Base upstream usata per il lavoro: b9b12421878399772d2a0699903f0d88fb3895cb.
 
 La licenza originale è conservata integralmente in LICENSE e android/assets/UPSTREAM_LICENSE.txt. Le modifiche della variante includono localizzazione IT/EN/FR/ES, personalizzazioni visive e correzioni del ciclo audio e della navigazione.
 
-Questa è una esportazione dei sorgenti Android 0.10, con una nuova cronologia Git per la condivisione. Non include lo storico di lavoro, la versione Chrome, i file di firma della distribuzione originale, media personali o risultati locali dei test. Non è una release ufficiale di Black Bubble né di OpenAI.
+Questa è una esportazione dei sorgenti Android 0.12, con una nuova cronologia Git per la condivisione. Non include lo storico di lavoro, la versione Chrome, i file di firma della distribuzione originale, media personali o risultati locali dei test. Non è una release ufficiale di Black Bubble né di OpenAI.
 
 ## Font
 

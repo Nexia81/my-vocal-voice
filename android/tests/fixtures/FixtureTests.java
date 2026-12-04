@@ -11,6 +11,22 @@ public final class FixtureTests extends Instrumentation {
     void check(boolean value,String label){checks++;if(!value)throw new AssertionError(label);}
     Object field(Object o,String name) throws Exception {java.lang.reflect.Field f=o.getClass().getDeclaredField(name);f.setAccessible(true);return f.get(o);}
     void state(NativeCall call,NativeCall.Step step) throws Exception {java.lang.reflect.Field f=NativeCall.class.getDeclaredField("step");f.setAccessible(true);f.set(call,step);}
+    void pausePreferences() throws Exception {
+        android.content.SharedPreferences prefs=getTargetContext().getSharedPreferences("controls",Context.MODE_PRIVATE);
+        boolean existed=prefs.contains("pauseSeconds");int saved=Home.pauseSeconds(prefs);
+        try{
+            prefs.edit().remove("pauseSeconds").commit();check(Home.pauseSeconds(prefs)==5,"initial pause only when unset");
+            for(int seconds=2;seconds<=15;seconds++){
+                prefs.edit().putInt("pauseSeconds",seconds).commit();check(Home.pauseSeconds(prefs)==seconds,"every step retained "+seconds);
+                Context fresh=getTargetContext().createPackageContext(getTargetContext().getPackageName(),0);
+                check(Home.pauseSeconds(fresh.getSharedPreferences("controls",Context.MODE_PRIVATE))==seconds,"local persistence "+seconds);
+            }
+            for(int old:new int[]{2,3,5}){
+                prefs.edit().putInt("pauseSeconds",old).commit();check(Home.pauseSeconds(prefs)==old,"old choice preserved "+old);
+            }
+            prefs.edit().putInt("pauseSeconds",99).commit();check(Home.pauseSeconds(prefs)==5,"invalid value fallback");
+        }finally{if(existed)prefs.edit().putInt("pauseSeconds",saved).commit();else prefs.edit().remove("pauseSeconds").commit();}
+    }
     void speechBuffer() throws Exception {
         Reader reader=new Reader();
         java.lang.reflect.Method attach=android.content.ContextWrapper.class.getDeclaredMethod("attachBaseContext",Context.class);
@@ -30,6 +46,12 @@ public final class FixtureTests extends Instrumentation {
         state(call,NativeCall.Step.LISTEN);call.missed();
         check("first final second final".equals(field(call,"confirmed").toString()),"no-match retains confirmed text");
         check(field(call,"step")==NativeCall.Step.RETRY,"no-match retries");
+        long anchor=(Long)field(call,"sendAnchor"),deadline=(Long)field(call,"sendAfter");
+        state(call,NativeCall.Step.LISTEN);call.began();call.voiceEnded();call.voiceEnded();call.missed();
+        check((Long)field(call,"sendAnchor")==anchor,"empty activity cycle preserves message anchor");
+        check((Long)field(call,"sendAfter")==deadline,"empty activity cycle does not renew configured wait");
+        check(Boolean.FALSE.equals(field(call,"awaitingResult")),"completed empty cycle clears pending result");
+        check("first final second final".equals(field(call,"confirmed").toString()),"empty cycle keeps all confirmed words");
         java.lang.reflect.Field request=NativeCall.class.getDeclaredField("resumeRequested");request.setAccessible(true);request.set(call,false);
         state(call,NativeCall.Step.PLAYER);call.requestResume();
         check(Boolean.TRUE.equals(field(call,"resumeRequested")),"emergency mic available during player");
@@ -118,7 +140,7 @@ public final class FixtureTests extends Instrumentation {
             NativeScreen duplicate=screen("twoPlayers",-1,false,true);
             check(duplicate.incompletePlayer,"ambiguous player rejected");
             check(activity.playerClicks==0,"snapshot tests never click player");
-            speechBuffer();
+            pausePreferences();speechBuffer();
             result.putString("stream","PASS: "+checks+" production NativeScreen checks on Android fixture UI\n");finish(Activity.RESULT_OK,result);
         }catch(Throwable failure){result.putString("stream","FAIL: "+failure+"\n"+android.util.Log.getStackTraceString(failure));finish(Activity.RESULT_CANCELED,result);}
     }

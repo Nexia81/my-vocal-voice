@@ -16,7 +16,7 @@ if not key.exists():
               "-alias", "same-room", "-keyalg", "RSA", "-keysize", "3072", "-validity", "3650",
               "-dname", "CN=Same Room Local Build")
 unsigned = out / "unsigned.apk"
-apk = out / "My-vocal-voice-0.10.apk"
+apk = out / "My-vocal-voice-0.12.apk"
 build.compile_apk(build.SOURCE, unsigned, local_package="app.blackbubble.reader.local")
 build.run(build.JDK / ("java" + build.EXE), "-jar", build.TOOLS / "lib/apksigner.jar", "sign",
           "--ks", key, "--ks-key-alias", "same-room", "--ks-pass", "pass:local-build-only",
